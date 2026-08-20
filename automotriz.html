@@ -327,8 +327,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.45;
-      filter: grayscale(100%);
+      opacity: 100%;
     }
 
     .hero::after {
@@ -336,7 +335,8 @@
       position: absolute;
       z-index: -1;
       inset: 0;
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.4)), linear-gradient(0deg, rgba(0, 0, 0, 0.72), transparent 55%);
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 15%, rgba(0, 0, 0, 0.1) 70%), 
+      linear-gradient(0deg, rgba(0, 0, 0, 0.4), transparent 55%);
     }
 
     .contenido-hero { max-width: 780px; }
@@ -514,7 +514,7 @@
       width: 100%;
       max-width: 100%;
       height: auto;
-      margin: 0 auto;
+      margin: -300px auto;
       transition: transform 600ms ease;
     }
 
@@ -842,7 +842,7 @@
          ================================================================ -->
     <section class="hero" id="inicio-automotriz" aria-labelledby="titulo-hero-automotriz">
       <!-- EDITAR IMAGEN PANORÁMICA SUPERIOR AQUÍ (reemplazar src) -->
-      <img class="imagen-hero" src="https://via.placeholder.com/1920x1080/555555/FFFFFF?text=IMAGEN+PANORAMICA+AUTOMOTRIZ" alt="Marcador temporal de 1920 por 1080 píxeles para la imagen panorámica de la sección automotriz">
+      <img class="imagen-hero" src="Para enviar pag web/Auto/car aut 1.jpg" alt="Marcador temporal de 1920 por 1080 píxeles para la imagen panorámica de la sección automotriz">
       <div class="contenedor contenido-hero">
         <p class="subtitulo-hero" data-animar>POLARIMEX</p>
         <!-- EDITAR TÍTULO PRINCIPAL DE LA SECCIÓN AUTOMOTRIZ AQUÍ -->
@@ -867,7 +867,7 @@
         </div>
         <!-- EDITAR IMAGEN DEMOSTRATIVA DE SEGURIDAD AUTOMOTRIZ AQUÍ (reemplazar src) -->
         <div class="marco-imagen-seguridad" data-animar style="--retraso: 200ms">
-          <img loading="lazy"  class="imagen-seguridad" src="https://via.placeholder.com/900x700/555555/FFFFFF?text=IMAGEN+DEMOSTRATIVA+SEGURIDAD" alt="Marcador temporal de imagen demostrativa de la instalación de película de seguridad en un vehículo">
+          <img loading="lazy"  class="imagen-seguridad" src="Para enviar pag web/Auto/Seguridad.png" alt="Marcador temporal de imagen demostrativa de la instalación de película de seguridad en un vehículo">
         </div>
       </div>
     </section>
@@ -888,7 +888,7 @@
           <!-- ============ TARJETA 1: GAMA STANDARD ============ -->
           <!-- EDITAR TEXTO DE GAMA STANDARD AQUÍ -->
           <article class="tarjeta-gama" data-animar>
-            <img loading="lazy"  class="imagen-gama" src="https://via.placeholder.com/500x400/555555/FFFFFF?text=GAMA+STANDARD" alt="Marcador temporal de imagen para la Gama Standard de película automotriz">
+            <img loading="lazy"  class="imagen-gama" src="Para enviar pag web/Auto/STANDARD.png" alt="Marcador temporal de imagen para la Gama Standard de película automotriz">
             <h3 class="titulo-gama">Gama Standard</h3>
             <p>Protección solar básica con buena relación costo-beneficio. Reduce el calor y el deslumbramiento, ideal para quienes buscan confort esencial al mejor precio.</p>
           </article>
@@ -896,7 +896,7 @@
           <!-- ============ TARJETA 2: GAMA CARBÓN ============ -->
           <!-- EDITAR TEXTO DE GAMA CARBÓN AQUÍ -->
           <article class="tarjeta-gama" data-animar style="--retraso: 100ms">
-            <img loading="lazy"  class="imagen-gama" src="https://via.placeholder.com/500x400/555555/FFFFFF?text=GAMA+CARBON" alt="Marcador temporal de imagen para la Gama Carbón de película automotriz">
+            <img loading="lazy"  class="imagen-gama" src="Para enviar pag web/Auto/CARBON.png" alt="Marcador temporal de imagen para la Gama Carbón de película automotriz">
             <h3 class="titulo-gama">Gama Carbón</h3>
             <p>Fabricada a base de carbono, no se decolora con el tiempo. Ofrece un acabado mate elegante y mayor rechazo de calor que la gama Standard.</p>
           </article>
@@ -904,7 +904,7 @@
           <!-- ============ TARJETA 3: GAMA NANOCERÁMICA ============ -->
           <!-- EDITAR TEXTO DE GAMA NANOCERÁMICA AQUÍ -->
           <article class="tarjeta-gama" data-animar style="--retraso: 200ms">
-            <img loading="lazy"  class="imagen-gama" src="https://via.placeholder.com/500x400/555555/FFFFFF?text=GAMA+NANOCERAMICA" alt="Marcador temporal de imagen para la Gama Nanocerámica de película automotriz">
+            <img loading="lazy"  class="imagen-gama" src="Para enviar pag web/Auto/NANOCERAMICA.png" alt="Marcador temporal de imagen para la Gama Nanocerámica de película automotriz">
             <h3 class="titulo-gama">Gama Nanocerámica</h3>
             <p>Tecnología cerámica de alto rendimiento que bloquea hasta el 99% de los rayos UV y una gran cantidad de calor infrarrojo, sin interferir con señales electrónicas.</p>
           </article>
@@ -913,7 +913,7 @@
           <!-- EDITAR TEXTO DE GAMA FOTOCROMÁTICA AQUÍ -->
           <article class="tarjeta-gama" data-animar style="--retraso: 300ms">
             <!-- ============ CAMBIAR RUTA DEL VIDEO DE LA GAMA FOTOCROMÁTICA AQUÍ ============ -->
-            <video class="video-gama" src="fotocromatico.mp4" autoplay loop muted playsinline disablePictureInPicture preload="metadata" aria-label="Video demostrativo de la película fotocromática cambiando de tono"></video>
+            <video class="video-gama" src="Para enviar pag web/Auto/fotocromatico.mp4" autoplay loop muted playsinline disablePictureInPicture preload="metadata" aria-label="Video demostrativo de la película fotocromática cambiando de tono"></video>
             <h3 class="titulo-gama">Gama Fotocromática</h3>
             <p>Se adapta a la intensidad de la luz solar, oscureciéndose o aclarándose de forma automática para brindar el máximo confort visual en cualquier condición.</p>
           </article>
@@ -935,7 +935,7 @@
 
         <!-- ============ CAMBIAR IMAGEN DE LA CARTA DE TONALIDADES AQUÍ ============ -->
         <div class="marco-tonalidades" data-animar style="--retraso: 150ms">
-          <img loading="lazy" class="imagen-tonalidades" src="tonalidades.jpg" alt="Tonalidades de polarizados">
+          <img loading="lazy" class="imagen-tonalidades" src="Para enviar pag web/Auto/Img Tonalidades.png" alt="Tonalidades de polarizados">
         </div>
 
         <!-- EDITAR TEXTO DESCRIPTIVO DE LAS TONALIDADES AQUÍ -->
