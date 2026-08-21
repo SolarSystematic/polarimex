@@ -370,10 +370,11 @@
     .rama:nth-child(odd) { background: var(--color-principal); }
     .rama:nth-child(even) { background: var(--color-secundario); }
 
+    /* 3. GRID EQUILIBRADO: ESPACIOS CONSISTENTES, SIN EMPALMES */
     .rejilla-rama {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-      gap: clamp(1rem, 3vw, 2.5rem);
+      gap: clamp(2.5rem, 5vw, 4rem); /* GAP UNIFORME Y GENEROSO */
       align-items: center;
     }
 
@@ -396,37 +397,53 @@
       font-size: clamp(1rem, 1.6vw, 1.15rem);
     }
 
-    /* ============ PANEL DE IMAGEN CON RECORTE DIAGONAL ============ */
+    /* ================================================================
+       1.C CONTENEDORES Y MARCOS UNIFORMES + 2. CORRECCIÓN OBJECT-FIT
+       - MARCO CON PROPORCIÓN FIJA (ASPECT-RATIO) + BORDE MINIMALISTA
+       - IMAGEN CON COVER + CENTER PARA EVITAR DEFORMACIÓN
+       ================================================================ */
     .panel-diagonal {
       position: relative;
-      min-height: 420px;
+      width: 100%;
+      aspect-ratio: 4 / 3; /* PROPORCIÓN FIJA UNIFORME: CAMBIA A 1.15/1 o 16/10 SI PREFIERES */
+      overflow: hidden;
       background: var(--degradado-sutil);
       border: 1px solid var(--borde-suave);
+      border-radius: var(--radio-suave);
       box-shadow: var(--sombra-suave);
-      transition: transform var(--transicion), box-shadow var(--transicion);
+      transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+      /* EVITA QUE EL CONTENIDO ESTIRE EL MARCO */
+      display: block;
     }
 
-    /* EL PANEL SE ELEVA CON UNA SOMBRA MÁS PROFUNDA AL PASAR EL CURSOR */
+    /* EL MARCO SE ELEVA CON SOMBRA MÁS PROFUNDA AL PASAR EL CURSOR */
     .panel-diagonal:hover {
       transform: translateY(-8px);
       box-shadow: 0 36px 80px rgba(0, 0, 0, 0.62);
+      border-color: rgba(255,255,255,0.25);
     }
 
-    /* RECORTE DIAGONAL HACIA LA DERECHA (imagen se asoma del lado derecho) */
+    /* 3. ALINEACIÓN Y EFECTO DIAGONAL SIMÉTRICO E INTENCIONAL */
+    /* RECORTE DIAGONAL HACIA LA DERECHA (IMAGEN A LA DERECHA -> CORTE EN LADO IZQ.) */
     .rama-imagen-derecha .panel-diagonal {
-      clip-path: polygon(0 5%, 100% 5%, 100% 95%, 12% 95%);
+      clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
     }
 
-    /* RECORTE DIAGONAL HACIA LA IZQUIERDA (imagen se asoma del lado izquierdo) */
+    /* RECORTE DIAGONAL HACIA LA IZQUIERDA (IMAGEN A LA IZQUIERDA -> CORTE EN LADO DER.) */
     .rama-imagen-izquierda .panel-diagonal {
-      clip-path: polygon(0 5%, 100% 5%, 88% 95%, 0 95%);
+      clip-path: polygon(0 0, 90% 0, 100% 100%, 0 100%);
     }
 
+    /* 2. IMAGEN 100% DENTRO DEL MARCO SIN DEFORMACIÓN */
     .panel-diagonal img {
       width: 100%;
       height: 100%;
-      min-height: 420px;
-      object-fit: cover;
+      object-fit: cover; /* EVITA ESTIRAMIENTO / APLASTAMIENTO */
+      object-position: center center; /* SIEMPRE CENTRADA */
+      display: block;
+      /* ANULA min-height ANTIGUO QUE DEFORMABA */
+      min-height: 0;
+      min-width: 0;
       filter: grayscale(100%);
       opacity: 0.9;
       transition: transform 700ms ease, filter 500ms ease;
@@ -503,11 +520,13 @@
       box-shadow: var(--sombra-suave);
     }
 
-    /* ALTURA DE CADA FOTO DE LA GALERÍA: AUMENTA O REDUCE ESTE VALOR AQUÍ */
+    /* ALTURA DE CADA FOTO DE LA GALERÍA: UNIFORME + SIN DEFORMACIÓN */
     .foto-galeria img {
       width: 100%;
       height: 300px;
       object-fit: cover;
+      object-position: center center; /* CORRECCIÓN ANTI-DEFORACIÓN */
+      display: block;
       filter: grayscale(100%);
       transition: transform 600ms ease, filter 500ms ease;
     }
@@ -590,16 +609,21 @@
       .rama-imagen-izquierda .rejilla-rama { grid-template-columns: 1fr; }
       .rama-imagen-izquierda .panel-diagonal { order: 0; } /* EN MÓVIL LA IMAGEN SIEMPRE VA DEBAJO DEL TEXTO */
 
-      /* RECORTE DIAGONAL SUAVIZADO: SOLO UNA ESQUINA PEQUEÑA, YA NO ROMPE EL ANCHO COMPLETO */
+      /* 4. TABLET: DIAGONAL SUAVIZADA + MARCOS MANTIENEN PROPORCIÓN */
       .rama-imagen-derecha .panel-diagonal,
       .rama-imagen-izquierda .panel-diagonal {
-        clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
-        min-height: 320px;
+        clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%);
+        aspect-ratio: 16 / 10; /* PROPORCIÓN UNIFORME EN TABLET */
+        min-height: 0;
       }
-      .panel-diagonal img { min-height: 320px; }
+      .panel-diagonal img { min-height: 0; height: 100%; }
       .acento-diagonal { display: none; } /* SE OCULTA EL ACENTO DE FONDO PARA EVITAR DESBORDES */
 
-      .foto-galeria img { height: 340px; } /* GALERÍA EN TABLET: FOTOS UN POCO MÁS BAJAS PARA CABER EN 2 COLUMNAS */
+      .foto-galeria img { 
+        height: 340px; 
+        object-fit: cover;
+        object-position: center;
+      } /* GALERÍA EN TABLET: PROPORCIÓN CONSERVADA */
     }
 
     /* ================================================================
@@ -673,13 +697,20 @@
       /* TÍTULO MÁS COMPACTO EN MÓVIL PARA QUE NO INVAJA OTRAS SECCIONES */
       .titulo-hero { font-size: clamp(2.2rem, 10vw, 3.2rem); }
 
-      /* EN MÓVIL PEQUEÑO EL PANEL DIAGONAL SE VUELVE UN RECTÁNGULO SIMPLE */
+      /* 4. MÓVIL: RECTÁNGULO SIN CORTE, PROPORCIÓN CONSERVADA, SIN DESBORDE */
       .rama-imagen-derecha .panel-diagonal,
       .rama-imagen-izquierda .panel-diagonal {
         clip-path: none;
-        min-height: 260px;
+        aspect-ratio: 16 / 11; /* UNIFORME EN MÓVIL */
+        min-height: 0;
+        border-radius: var(--radio-suave); /* RECUPERA RADIO ELEGANTE */
       }
-      .panel-diagonal img { min-height: 260px; }
+      .panel-diagonal img { 
+        min-height: 0; 
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
 
       .rejilla-galeria { grid-template-columns: 1fr; }
       .foto-galeria img { height: 300px; } /* GALERÍA EN MÓVIL: UNA SOLA COLUMNA, FOTO GRANDE Y CLARA */
