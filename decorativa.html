@@ -328,8 +328,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.5;
-      filter: grayscale(100%);
+      opacity: 100%;
+      filter: saturate(120%);
     }
 
     .hero::after {
@@ -337,7 +337,8 @@
       position: absolute;
       z-index: -1;
       inset: 0;
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.35)), linear-gradient(0deg, rgba(0, 0, 0, 0.75), transparent 55%);
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 15%, rgba(0, 0, 0, 0.1) 70%), 
+      linear-gradient(0deg, rgba(0, 0, 0, 0.4), transparent 55%);
     }
 
     .contenido-hero { max-width: 820px; }
@@ -372,7 +373,7 @@
     .rejilla-rama {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-      gap: clamp(2rem, 6vw, 5rem);
+      gap: clamp(1rem, 3vw, 2.5rem);
       align-items: center;
     }
 
@@ -413,12 +414,12 @@
 
     /* RECORTE DIAGONAL HACIA LA DERECHA (imagen se asoma del lado derecho) */
     .rama-imagen-derecha .panel-diagonal {
-      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+      clip-path: polygon(0 5%, 100% 5%, 100% 95%, 12% 95%);
     }
 
     /* RECORTE DIAGONAL HACIA LA IZQUIERDA (imagen se asoma del lado izquierdo) */
     .rama-imagen-izquierda .panel-diagonal {
-      clip-path: polygon(0 0, 100% 0, 88% 100%, 0% 100%);
+      clip-path: polygon(0 5%, 100% 5%, 88% 95%, 0 95%);
     }
 
     .panel-diagonal img {
@@ -505,7 +506,7 @@
     /* ALTURA DE CADA FOTO DE LA GALERÍA: AUMENTA O REDUCE ESTE VALOR AQUÍ */
     .foto-galeria img {
       width: 100%;
-      height: 420px;
+      height: 300px;
       object-fit: cover;
       filter: grayscale(100%);
       transition: transform 600ms ease, filter 500ms ease;
@@ -840,7 +841,7 @@
          ================================================================ -->
     <section class="hero" id="inicio-decorativa" aria-labelledby="titulo-hero-decorativa">
       <!-- CAMBIAR IMAGEN PRINCIPAL DE ANCHO COMPLETO AQUÍ (reemplazar src) -->
-      <img class="imagen-hero" src="https://via.placeholder.com/1920x900/555555/FFFFFF?text=IMAGEN+PRINCIPAL+DECORATIVA" alt="Marcador temporal de imagen principal de la sección de películas decorativas">
+      <img class="imagen-hero" src="Para enviar pag web/DECO/Decor hero.jpg" alt="Marcador temporal de imagen principal de la sección de películas decorativas">
       <div class="contenedor contenido-hero">
         <p class="subtitulo-hero" data-animar>POLARIMEX · DECORATIVA</p>
         <!-- EDITAR TÍTULO PRINCIPAL DE LA SECCIÓN DECORATIVA AQUÍ -->
@@ -866,12 +867,12 @@
             <div class="rejilla-galeria">
               <!-- CAMBIAR FOTO 1 DE REFLECTIVAS AQUÍ -->
               <figure class="foto-galeria">
-                <img loading="lazy"  src="https://via.placeholder.com/500x600/555555/FFFFFF?text=REFLECTIVAS+1" alt="Marcador de imagen 1 de película reflectiva instalada, tamaño recomendado 500x600 píxeles">
+                <img loading="lazy"  src="Para enviar pag web/DECO/Deco reflectivas/Plata.png" alt="Marcador de imagen 1 de película reflectiva instalada, tamaño recomendado 500x600 píxeles">
                 <figcaption>Fachada comercial con acabado espejo</figcaption>
               </figure>
               <!-- CAMBIAR FOTO 2 DE REFLECTIVAS AQUÍ -->
               <figure class="foto-galeria">
-                <img loading="lazy"  src="https://via.placeholder.com/500x600/555555/FFFFFF?text=REFLECTIVAS+2" alt="Marcador de imagen 2 de película reflectiva instalada, tamaño recomendado 500x600 píxeles">
+                <img loading="lazy"  src="Para enviar pag web/DECO/Deco reflectivas/REflec2.png" alt="Marcador de imagen 2 de película reflectiva instalada, tamaño recomendado 500x600 píxeles">
                 <figcaption>Detalle de reflejo y control solar</figcaption>
               </figure>
             </div>
@@ -881,7 +882,7 @@
         <!-- PANEL DE IMAGEN CON RECORTE DIAGONAL: CAMBIAR IMAGEN DESTACADA DE REFLECTIVAS AQUÍ -->
         <div class="panel-diagonal" data-animar style="--retraso: 150ms">
           <div class="acento-diagonal" aria-hidden="true"></div>
-          <img loading="lazy"  src="https://via.placeholder.com/900x900/555555/FFFFFF?text=REFLECTIVAS+DESTACADA" alt="Marcador de imagen destacada de películas reflectivas">
+          <img loading="lazy"  src="Para enviar pag web/DECO/Deco reflectivas/edificioo.png" alt="Marcador de imagen destacada de películas reflectivas">
         </div>
       </div>
     </section>
@@ -894,7 +895,7 @@
         <!-- PANEL DE IMAGEN CON RECORTE DIAGONAL: CAMBIAR IMAGEN DESTACADA DE DECORATIVAS AQUÍ -->
         <div class="panel-diagonal" data-animar style="--retraso: 150ms">
           <div class="acento-diagonal" aria-hidden="true"></div>
-          <img loading="lazy"  src="https://via.placeholder.com/900x900/555555/FFFFFF?text=DECORATIVAS+DESTACADA" alt="Marcador de imagen destacada de películas decorativas">
+          <img loading="lazy"  src="Para enviar pag web/DECO/Deco decorativas/decorado1.png" alt="Marcador de imagen destacada de películas decorativas">
         </div>
 
         <div>
@@ -910,12 +911,12 @@
             <div class="rejilla-galeria">
               <!-- CAMBIAR FOTO 1 DE DECORATIVAS AQUÍ -->
               <figure class="foto-galeria">
-                <img loading="lazy"  src="https://via.placeholder.com/500x600/555555/FFFFFF?text=DECORATIVAS+1" alt="Marcador de imagen 1 de película decorativa instalada, tamaño recomendado 500x600 píxeles">
+                <img loading="lazy"  src="Para enviar pag web/DECO/Deco decorativas/Mate dec.png" alt="Marcador de imagen 1 de película decorativa instalada, tamaño recomendado 500x600 píxeles">
                 <figcaption>Acabado esmerilado en oficina</figcaption>
               </figure>
               <!-- CAMBIAR FOTO 2 DE DECORATIVAS AQUÍ -->
               <figure class="foto-galeria">
-                <img loading="lazy"  src="https://via.placeholder.com/500x600/555555/FFFFFF?text=DECORATIVAS+2" alt="Marcador de imagen 2 de película decorativa instalada, tamaño recomendado 500x600 píxeles">
+                <img loading="lazy"  src="Para enviar pag web/DECO/Deco decorativas/Mosaicos dec.png" alt="Marcador de imagen 2 de película decorativa instalada, tamaño recomendado 500x600 píxeles">
                 <figcaption>Patrón geométrico en separador de sala</figcaption>
               </figure>
             </div>
@@ -942,12 +943,12 @@
             <div class="rejilla-galeria">
               <!-- CAMBIAR FOTO 1 DE GRÁFICOS AQUÍ -->
               <figure class="foto-galeria">
-                <img loading="lazy"  src="https://via.placeholder.com/500x600/555555/FFFFFF?text=GRAFICOS+1" alt="Marcador de imagen 1 de vinilo gráfico instalado, tamaño recomendado 500x600 píxeles">
+                <img loading="lazy"  src="Para enviar pag web/DECO/Deco graficos/Grafic1.png" alt="Marcador de imagen 1 de vinilo gráfico instalado, tamaño recomendado 500x600 píxeles">
                 <figcaption>Rotulación de vehículo corporativo</figcaption>
               </figure>
               <!-- CAMBIAR FOTO 2 DE GRÁFICOS AQUÍ -->
               <figure class="foto-galeria">
-                <img loading="lazy"  src="https://via.placeholder.com/500x600/555555/FFFFFF?text=GRAFICOS+2" alt="Marcador de imagen 2 de vinilo gráfico instalado, tamaño recomendado 500x600 píxeles">
+                <img loading="lazy"  src="Para enviar pag web/DECO/Deco graficos/grafic2.png" alt="Marcador de imagen 2 de vinilo gráfico instalado, tamaño recomendado 500x600 píxeles">
                 <figcaption>Logotipo aplicado en cristal de recepción</figcaption>
               </figure>
             </div>
@@ -957,7 +958,7 @@
         <!-- PANEL DE IMAGEN CON RECORTE DIAGONAL: CAMBIAR IMAGEN DESTACADA DE GRÁFICOS AQUÍ -->
         <div class="panel-diagonal" data-animar style="--retraso: 150ms">
           <div class="acento-diagonal" aria-hidden="true"></div>
-          <img loading="lazy"  src="https://via.placeholder.com/900x900/555555/FFFFFF?text=GRAFICOS+DESTACADA" alt="Marcador de imagen destacada de gráficos y vinilos">
+          <img loading="lazy"  src="Para enviar pag web/DECO/Deco graficos/Grafic3.png" alt="Marcador de imagen destacada de gráficos y vinilos">
         </div>
       </div>
     </section><button class="boton-arriba" id="boton-arriba" aria-label="Volver arriba al inicio de la página">
