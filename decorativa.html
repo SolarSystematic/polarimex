@@ -445,7 +445,6 @@
       /* ANULA min-height ANTIGUO QUE DEFORMABA */
       min-height: 0;
       min-width: 0;
-      filter: grayscale(100%);
       opacity: 0.9;
       transition: transform 700ms ease, filter 500ms ease;
     }
@@ -453,7 +452,6 @@
     /* ZOOM Y RECUPERACIÓN DE COLOR SUTIL DENTRO DEL PANEL AL PASAR EL CURSOR */
     .panel-diagonal:hover img {
       transform: scale(1.05);
-      filter: grayscale(40%);
     }
 
     /* ACENTO ROJO DIAGONAL DETRÁS DEL PANEL PARA DAR PROFUNDIDAD */
@@ -528,13 +526,11 @@
       object-fit: cover;
       object-position: center center; /* CORRECCIÓN ANTI-DEFORACIÓN */
       display: block;
-      filter: grayscale(100%);
       transition: transform 600ms ease, filter 500ms ease;
     }
 
     .foto-galeria:hover img {
       transform: scale(1.06);
-      filter: grayscale(20%);
     }
 
     .foto-galeria figcaption {
