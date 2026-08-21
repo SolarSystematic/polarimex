@@ -515,7 +515,10 @@
       width: 100%;
       max-width: 100%;
       height: auto;
-      margin: -300px auto;
+      margin: 0 auto;
+      height: 300px;
+      object-fit: cover; /* Recorta los bordes sobrantes manteniendo la proporción */
+      object-position: center; /* Centra el recorte (puedes usar 'top', 'bottom', 'left', etc.) */
       transition: transform 600ms ease;
     }
 
