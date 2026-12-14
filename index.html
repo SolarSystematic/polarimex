@@ -6,41 +6,33 @@
   <meta name="description" content="Polarimex - Polarizado y Blindaje Ligero.">
   <title>Polarimex | Polarizado y Blindaje Ligero</title>
   <link rel="icon" type="image/png" href="Logo pestaña mini.png">
-  
-  <!-- TIPOGRAFÍAS PREMIUM (GOOGLE FONTS): CAMBIA LAS FAMILIAS AQUÍ SI LO DESEAS -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* ================================================================
-       CONFIGURACIÓN GLOBAL: EDITA ESTAS VARIABLES PARA CAMBIAR TODA
-       LA APARIENCIA DEL SITIO DESDE UN ÚNICO LUGAR.
-       ================================================================ */
     :root {
-      --color-principal: var(--mi-degradado); /* Fondo negro y elementos con más fuerza visual. */
-      --color-secundario: #161616; /* Fondo gris oscuro de secciones y tarjetas. */
-      --color-acento: #ffffff; /* Blanco para textos principales y contrastes. */
-      --color-texto-mutado: #fcf8f8; /* Gris claro para textos secundarios. */
-      --color-rojo: #ff1a1a; /* Rojo de acento para detalles y hover. */
-      --fuente-principal: 'Manrope', sans-serif; /* Cambia aquí la fuente de toda la web. */
-      --fuente-titulos: 'Sora', sans-serif; /* Fuente premium de títulos y encabezados. */
-      --ancho-contenido: 1200px; /* Ancho máximo del contenido central. */
-      --espaciado-seccion: 7rem; /* Aire vertical entre secciones de escritorio. */
-      --borde-suave: rgba(255, 255, 255, 0.16); /* Color de líneas y separadores. */
-      --mi-degradado: linear-gradient(90deg, #200000, #ff0000); /* Degradado insignia de la marca. */
-      --degradado-sutil: linear-gradient(135deg, #161616, #2b0000); /* Degradado suave para paneles. */
-      --sombra-suave: 0 24px 60px rgba(0, 0, 0, 0.5); /* Sombra grande para paneles y formularios. */
-      --sombra-carta: 0 12px 32px rgba(0, 0, 0, 0.35); /* Sombra media para tarjetas. */
-      --sombra-roja: 0 14px 34px rgba(255, 0, 0, 0.28); /* Resplandor rojo para botones. */
-      --radio-suave: 18px; /* Radio de esquinas redondeadas de tarjetas. */
-      --radio-pequeno: 10px; /* Radio de esquinas de campos e imágenes. */
-      --transicion: 280ms cubic-bezier(0.22, 0.61, 0.36, 1); /* Curva de animación premium. */
+      --color-principal: var(--mi-degradado);
+      --color-secundario: #161616;
+      --color-acento: #ffffff;
+      --color-texto-mutado: #fcf8f8;
+      --color-rojo: #ff1a1a;
+      --fuente-principal: 'Manrope', sans-serif;
+      --fuente-titulos: 'Sora', sans-serif;
+      --ancho-contenido: 1200px;
+      --espaciado-seccion: 7rem;
+      --borde-suave: rgba(255, 255, 255, 0.16);
+      --mi-degradado: linear-gradient(90deg, #200000, #ff0000);
+      --degradado-sutil: linear-gradient(135deg, #161616, #2b0000);
+      --sombra-suave: 0 24px 60px rgba(0, 0, 0, 0.5);
+      --sombra-carta: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --sombra-roja: 0 14px 34px rgba(255, 0, 0, 0.28);
+      --radio-suave: 18px;
+      --radio-pequeno: 10px;
+      --transicion: 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
     }
 
-    /* ================================================================
-       RESETEO BÁSICO: EVITA MÁRGENES IMPREVISTOS DEL NAVEGADOR.
-       ================================================================ */
     * { box-sizing: border-box; }
 
     html { scroll-behavior: smooth; }
@@ -55,7 +47,6 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* TEXTO SELECCIONADO Y BARRA DE DESPLAZAMIENTO: DETALLES PREMIUM */
     ::selection { background: var(--color-rojo); color: #ffffff; }
 
     ::-webkit-scrollbar { width: 10px; }
@@ -66,19 +57,13 @@
 
     a { color: inherit; text-decoration: none; }
 
-    /* MARGEN SUPERIOR PARA QUE LOS ANCLAJES NO QUEDEN PEGADOS AL MENÚ */
     section[id] { scroll-margin-top: 90px; }
 
-    /* ================================================================
-       CLASES REUTILIZABLES: ESTILOS COMPARTIDOS PARA MANTENER EL HTML
-       LIMPIO Y HACER AJUSTES RÁPIDOS.
-       ================================================================ */
     .contenedor {
       width: min(100% - 3rem, var(--ancho-contenido));
       margin-inline: auto;
     }
 
-    /* ETIQUETA CON BARRA DE ACENTO ROJO DECORATIVA */
     .etiqueta {
       margin: 0 0 1rem;
       color: var(--color-texto-mutado);
@@ -109,7 +94,6 @@
       text-wrap: balance;
     }
 
-    /* BOTÓN PÍLDORA CON BRILLO DESLIZANTE Y RESPLANDOR ROJO */
     .boton {
       position: relative;
       overflow: hidden;
@@ -118,12 +102,9 @@
       justify-content: center;
       min-height: 48px;
       padding: 0.8rem 1.7rem;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 999px;
-      /* Al usar un degradado radial, el color se suaviza hacia los bordes curvos y elimina la ralla */
-      background: radial-gradient(ellipse at center, #e50914 30%, #8b0007 80%) !important;
       border-radius: 50px;
       border: none !important;
+      background: radial-gradient(ellipse at center, #e50914 30%, #8b0007 80%) !important;
       color: #ffffff;
       font-family: var(--fuente-titulos);
       font-size: 0.75rem;
@@ -131,8 +112,7 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       box-shadow: var(--sombra-roja);
-      transition: transform var(--transicion), box-shadow var(--transicion), background var(--transicion);
-      overflow: hidden;
+      transition: transform var(--transicion), box-shadow var(--transicion);
     }
 
     .boton::before {
@@ -145,14 +125,12 @@
       background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.4), transparent);
       transform: skewX(-20deg);
       transition: left 600ms ease;
-      overflow: hidden;
     }
 
     .boton:hover,
     .boton:focus-visible {
       transform: translateY(-3px);
       box-shadow: 0 20px 44px rgba(255, 0, 0, 0.45);
-      overflow: hidden;
     }
 
     .boton:hover::before { left: 140%; }
@@ -161,25 +139,18 @@
 
     .boton:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 3px; }
 
-    /* ================================================================
-       INICIO DEL ENCABEZADO Y MENÚ DE NAVEGACIÓN.
-       CAMBIA LOS href DE LOS ENLACES PARA CONECTAR SUBPÁGINAS REALES.
-       ================================================================ */
     .encabezado {
       position: absolute;
       z-index: 10;
       top: 0;
       width: 100%;
       border-bottom: 1px solid var(--borde-suave);
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.2));
-      transition: background var(--transicion), box-shadow var(--transicion), backdrop-filter var(--transicion);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.25));
+      transition: background var(--transicion), box-shadow var(--transicion);
     }
 
-    /* AL HACER SCROLL EL MENÚ SE VUELVE SÓLIDO CON DESENFOQUE (VER JS) */
     .encabezado.fijo {
-      background: rgba(8, 8, 8, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(10, 10, 10, 0.95);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
@@ -206,14 +177,12 @@
 
     .logo:hover { transform: scale(1.03); }
 
-    /* LOGOTIPO: AJUSTA LA ALTURA AQUÍ PARA HACERLO MÁS GRANDE O PEQUEÑO */
     .logo-imagen {
       height: 55px;
       width: auto;
       display: block;
     }
 
-    /* NOMBRE DE LA MARCA CON DEGRADADO PREMIUM */
     .logo span {
       background: linear-gradient(90deg, #ffffff, #ffb3b3);
       -webkit-background-clip: text;
@@ -238,7 +207,6 @@
       transition: color 180ms ease;
     }
 
-    /* SUBRAYADO ANIMADO QUE SE DESPLIEGA BAJO CADA ENLACE */
     .enlaces-navegacion a::after {
       content: '';
       position: absolute;
@@ -258,11 +226,6 @@
     .enlaces-navegacion a:hover::after,
     .enlaces-navegacion a:focus-visible::after { transform: scaleX(1); }
 
-    /* ================================================================
-       BOTÓN MENÚ HAMBURGUESA (☰): SE MUESTRA SOLO EN PANTALLAS
-       PEQUEÑAS DENTRO DE @media (max-width: 768px). LAS TRES LÍNEAS
-       SE TRANSFORMAN EN UNA "X" CUANDO EL MENÚ ESTÁ ABIERTO.
-       ================================================================ */
     .boton-menu {
       display: none;
       position: relative;
@@ -300,15 +263,10 @@
     .linea-menu:nth-child(2) { top: 22px; }
     .linea-menu:nth-child(3) { top: 30px; }
 
-    /* TRANSFORMACIÓN A "X" CUANDO EL MENÚ ESTÁ ABIERTO */
     .boton-menu.activo .linea-menu:nth-child(1) { top: 22px; transform: translateX(-50%) rotate(45deg); }
     .boton-menu.activo .linea-menu:nth-child(2) { opacity: 0; }
     .boton-menu.activo .linea-menu:nth-child(3) { top: 22px; transform: translateX(-50%) rotate(-45deg); }
 
-    /* ================================================================
-       INICIO DE LA SECCIÓN HERO / CARRUSEL: PRIMER IMPACTO VISUAL.
-       CADA .carrusel-slide ES UNA DIAPOSITIVA INDEPENDIENTE.
-       ================================================================ */
     .hero-carrusel {
       position: relative;
       isolation: isolate;
@@ -317,14 +275,12 @@
       background: var(--color-secundario);
     }
 
-    /* CONTENEDOR DE TODAS LAS DIAPOSITIVAS */
     .carrusel-track {
       position: relative;
       width: 100%;
       height: 760px;
     }
 
-    /* CADA DIAPOSITIVA INDIVIDUAL: OCULTA POR DEFECTO */
     .carrusel-slide {
       position: absolute;
       inset: 0;
@@ -334,8 +290,7 @@
       opacity: 0;
       visibility: hidden;
       z-index: 1;
-      /* VELOCIDAD DE LA TRANSICIÓN DE DESVANECIMIENTO: CAMBIA 900ms AQUÍ */
-      transition: opacity 900ms ease, visibility 900ms ease;
+      transition: opacity 700ms ease, visibility 700ms ease;
     }
 
     .carrusel-slide.activa {
@@ -351,41 +306,35 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 100%;
-      filter: saturate(120%);
-      /* EFECTO SUTIL DE ZOOM LENTO MIENTRAS LA IMAGEN ESTÁ ACTIVA */
-      transform: scale(1.08);
-      transition: transform 6000ms ease;
+      transform: scale(1.03);
+      transition: transform 1400ms ease;
     }
 
     .carrusel-slide.activa .imagen-hero { transform: scale(1); }
 
-    /* CAPA DE OSCURECIMIENTO: GARANTIZA LECTURA DEL TEXTO SOBRE CUALQUIER FOTO */
     .carrusel-slide::after {
       content: '';
       position: absolute;
       z-index: -1;
       inset: 0;
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 15%, rgba(0, 0, 0, 0.1) 70%), 
-      linear-gradient(0deg, rgba(0, 0, 0, 0.4), transparent 55%);
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.48) 15%, rgba(0, 0, 0, 0.14) 70%),
+        linear-gradient(0deg, rgba(0, 0, 0, 0.45), transparent 55%);
     }
 
     .contenido-hero { max-width: 780px; }
 
-    /* ANIMACIÓN 'FADE-UP' DE LOS TEXTOS: SE ACTIVA SOLO EN LA SLIDE ACTIVA */
     .contenido-hero > * {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 700ms ease, transform 700ms ease;
+      transform: translateY(20px);
+      transition: opacity 550ms ease, transform 550ms ease;
     }
 
     .carrusel-slide.activa .contenido-hero > * { opacity: 1; transform: translateY(0); }
 
-    /* RETRASO ESCALONADO PARA QUE CADA ELEMENTO APAREZCA EN SECUENCIA */
-    .carrusel-slide.activa .subtitulo-hero { transition-delay: 150ms; }
-    .carrusel-slide.activa .titulo-hero { transition-delay: 300ms; }
-    .carrusel-slide.activa .texto-hero { transition-delay: 450ms; }
-    .carrusel-slide.activa .boton-hero { transition-delay: 600ms; }
+    .carrusel-slide.activa .subtitulo-hero { transition-delay: 120ms; }
+    .carrusel-slide.activa .titulo-hero { transition-delay: 240ms; }
+    .carrusel-slide.activa .texto-hero { transition-delay: 360ms; }
+    .carrusel-slide.activa .boton-hero { transition-delay: 480ms; }
 
     .subtitulo-hero {
       margin: 0 0 1.25rem;
@@ -406,7 +355,6 @@
       text-wrap: balance;
     }
 
-    /* TEXTO SUBTÍTULO DESCRIPTIVO DEBAJO DEL TÍTULO DE CADA SLIDE */
     .texto-hero {
       max-width: 560px;
       margin: 1.5rem 0 2rem;
@@ -416,9 +364,6 @@
 
     .boton-hero { margin-top: 0.5rem; }
 
-    /* ================================================================
-       FLECHAS DE NAVEGACIÓN PREVIO / SIGUIENTE
-       ================================================================ */
     .flecha-carrusel {
       position: absolute;
       top: 50%;
@@ -431,8 +376,7 @@
       justify-content: center;
       border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.65);
       color: var(--color-acento);
       cursor: pointer;
       transition: background var(--transicion), transform var(--transicion), box-shadow var(--transicion);
@@ -456,9 +400,6 @@
     .flecha-anterior { left: clamp(1rem, 4vw, 3rem); }
     .flecha-siguiente { right: clamp(1rem, 4vw, 3rem); }
 
-    /* ================================================================
-       INDICADORES DE PUNTOS (DOTS)
-       ================================================================ */
     .puntos-carrusel {
       position: absolute;
       left: 50%;
@@ -469,7 +410,6 @@
       transform: translateX(-50%);
     }
 
-    /* EL PUNTO ACTIVO SE ESTIRA COMO UNA PÍLDORA PARA INDICAR PROGRESO */
     .punto {
       width: 10px;
       height: 10px;
@@ -485,17 +425,11 @@
 
     .punto.activo {
       width: 34px;
-      border-radius: 999px;
-      background: radial-gradient(ellipse at center, #e50914 30%, #8b0007 80%) !important;
       border-radius: 50px;
       border: none !important;
-      border-color: transparent;
+      background: radial-gradient(ellipse at center, #e50914 30%, #8b0007 80%) !important;
     }
 
-    /* ================================================================
-       INICIO DE LA SECCIÓN ¿QUIÉNES SOMOS?: PRESENTACIÓN DE POLARIMEX.
-       MODIFICA LOS PÁRRAFOS PARA ACTUALIZAR EL MENSAJE DE LA EMPRESA.
-       ================================================================ */
     .quienes-somos { padding: var(--espaciado-seccion) 0; }
 
     .rejilla-presentacion {
@@ -514,10 +448,6 @@
     .texto-presentacion p { margin: 0 0 1.5rem; }
     .texto-presentacion p:last-child { margin-bottom: 0; }
 
-    /* ================================================================
-       INICIO DE LA SECCIÓN MISIÓN Y VISIÓN: DOS COLUMNAS EQUILIBRADAS.
-       EDITA CADA BLOQUE DE TEXTO SIN ALTERAR LA ESTRUCTURA DEL DISEÑO.
-       ================================================================ */
     .mision-vision {
       padding: var(--espaciado-seccion) 0;
       background: var(--color-secundario);
@@ -538,7 +468,6 @@
 
     .tarjeta-valor + .tarjeta-valor { border-left: 1px solid var(--borde-suave); }
 
-    /* HALO ROJO SUTIL QUE APARECE EN LA TARJETA AL PASAR EL CURSOR */
     .tarjeta-valor::before {
       content: '';
       position: absolute;
@@ -551,7 +480,6 @@
 
     .tarjeta-valor:hover::before { opacity: 1; }
 
-    /* NÚMERO DECORATIVO DE CADA TARJETA (01 / 02) CON DEGRADADO */
     .numero-valor {
       display: block;
       margin-bottom: 1rem;
@@ -579,10 +507,6 @@
       font-size: 1.05rem;
     }
 
-    /* ================================================================
-       INICIO DEL PIE DE PÁGINA: ESPACIO FINAL PARA DATOS DE CONTACTO.
-       CAMBIA EL CORREO Y EL TELÉFONO POR LOS DATOS OFICIALES.
-       ================================================================ */
     .pie-pagina {
       position: relative;
       padding: 2rem 0;
@@ -590,7 +514,6 @@
       background-color: #111111;
     }
 
-    /* LÍNEA DE ACENTO DEGRADADO EN LA PARTE SUPERIOR DEL PIE */
     .pie-pagina::before {
       content: '';
       position: absolute;
@@ -609,7 +532,6 @@
       font-size: 0.78rem;
     }
 
-    /* === ESTILOS DE CONTACTO: DOS COLUMNAS Y FORMULARIO RESPONSIVE === */
     .contacto { padding: var(--espaciado-seccion) 0; }
 
     .rejilla-contacto {
@@ -666,16 +588,6 @@
       stroke-width: 1.5;
     }
 
-    .mapa-contacto {
-      max-width: 100%;
-      min-height: 300px;
-      margin-top: 2rem;
-      border: 1px solid var(--borde-suave);
-      border-radius: var(--radio-suave);
-      filter: grayscale(100%) invert(92%) contrast(90%);
-      box-shadow: var(--sombra-suave);
-    }
-
     .formulario-cotizacion {
       padding: clamp(0.75rem, 4vw, 3rem);
       border: 1px solid var(--borde-suave);
@@ -717,7 +629,6 @@
 
     .grupo-campo textarea { min-height: 140px; resize: vertical; }
 
-    /* FOCO DEL CAMPO: RESPLANDOR ROJO SUTIL PARA DESTACAR DONDE ESCRIBES */
     .grupo-campo input:focus,
     .grupo-campo select:focus,
     .grupo-campo textarea:focus {
@@ -729,22 +640,14 @@
     .grupo-campo input::placeholder,
     .grupo-campo textarea::placeholder { color: rgba(255, 255, 255, 0.35); }
 
-    /* ================================================================
-       HONEYPOT: CAMPO INVISIBLE ANTI-SPAM (NO MOSTRAR AL USUARIO)
-       ================================================================ */
     .honeypot {
       display: none !important;
     }
 
-    /* ================================================================
-       ANIMACIONES DE ENTRADA AL HACER SCROLL:
-       AGREGA data-animar A CUALQUIER ELEMENTO Y APARECERÁ CON UN
-       EFECTO FADE-UP SUAVE. USA style="--retraso: 150ms" PARA ESCALONAR.
-       ================================================================ */
     .js-animaciones [data-animar] {
       opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 700ms ease var(--retraso, 0ms), transform 700ms ease var(--retraso, 0ms);
+      transform: translateY(20px);
+      transition: opacity 550ms ease var(--retraso, 0ms), transform 550ms ease var(--retraso, 0ms);
     }
 
     .js-animaciones [data-animar].visible {
@@ -752,15 +655,11 @@
       transform: translateY(0);
     }
 
-    /* SI EL USUARIO PREFIERE MENOS MOVIMIENTO, TODO APARECE SIN ANIMAR */
     @media (prefers-reduced-motion: reduce) {
       .js-animaciones [data-animar] { opacity: 1; transform: none; }
       * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
 
-    /* ================================================================
-       DISEÑO RESPONSIVE: AJUSTES PARA TABLETAS Y PANTALLAS PEQUEÑAS.
-       ================================================================ */
     @media (max-width: 850px) {
       .barra-navegacion { min-height: auto; padding: 1.3rem 0; flex-wrap: wrap; }
       .enlaces-navegacion { order: 3; width: 100%; margin-left: 0; justify-content: space-between; gap: 0.6rem; }
@@ -771,23 +670,14 @@
       .rejilla-presentacion { grid-template-columns: 1fr; gap: 2rem; }
     }
 
-    /* ================================================================
-       MENÚ RESPONSIVE EN MÓVIL (MENOR A 768px):
-       - EL ENCABEZADO PASA A position: sticky CON UNA ALTURA CLARA
-         PARA NO APLASTAR NI ENCIMARSE SOBRE EL CONTENIDO.
-       - EL MENÚ HORIZONTAL SE OCULTA Y SE SUSTITUYE POR EL BOTÓN ☰,
-         QUE DESPLIEGA UN PANEL VERTICAL DEBAJO DEL ENCABEZADO.
-       ================================================================ */
     @media (max-width: 768px) {
       .encabezado {
         position: sticky;
         top: 0;
-        background: rgba(8, 8, 8, 0.92);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        background: rgba(10, 10, 10, 0.96);
       }
 
-      .encabezado.fijo { background: rgba(8, 8, 8, 0.96); }
+      .encabezado.fijo { background: rgba(10, 10, 10, 0.98); }
 
       .barra-navegacion {
         flex-wrap: nowrap;
@@ -799,7 +689,6 @@
       .logo { font-size: 1rem; letter-spacing: 0.18em; }
       .logo-imagen { height: 36px; }
 
-      /* MENÚ HORIZONTAL OCULTO: SE CONVIERTE EN PANEL DESPLEGABLE */
       .enlaces-navegacion {
         display: none;
         position: absolute;
@@ -829,24 +718,21 @@
 
       .boton-menu { display: inline-flex; }
 
-      /* ESPACIO DEL HERO PARA QUE EL TEXTO NUNCA CHOQUE CON EL MENÚ */
       .hero-carrusel, .carrusel-track { min-height: 480px; height: 480px; }
       .carrusel-slide { padding-top: 3.5rem; }
     }
 
     @media (max-width: 560px) {
-      /* SOLUCIÓN PARA TU FORMULARIO Y TEXTO: */
       .rejilla-contacto {
-        grid-template-columns: 1fr !important; /* Obliga a que se pongan uno abajo del otro */
-        gap: 2.5rem; /* Deja un espacio cómodo entre el texto y el formulario */
+        grid-template-columns: 1fr !important;
+        gap: 2.5rem;
       }
 
-      /* Si tienes un mapa abajo que también se sale, esto lo domará: */
       .rejilla-contacto iframe,
       .rejilla-contacto map,
       #map {
         width: 100% !important;
-        height: 300px; /* Una altura cómoda para celular */
+        height: 300px;
       }
 
       :root { --espaciado-seccion: 4.5rem; }
@@ -855,18 +741,13 @@
       .encabezado .boton { min-height: 40px; padding: 0.55rem 0.8rem; font-size: 0.65rem; }
       .hero-carrusel, .carrusel-track { min-height: 620px; height: 620px; }
       .carrusel-slide { padding: 4rem 0 5rem; }
-      /* TÍTULO MÁS COMPACTO EN MÓVIL PARA QUE NO INVAJA OTRAS SECCIONES */
       .titulo-hero { font-size: clamp(2.4rem, 11vw, 3.6rem); }
-      .flecha-carrusel { display: none; } /* En móvil se navega con los puntos */
+      .flecha-carrusel { display: none; }
       .rejilla-valores { grid-template-columns: 1fr; }
       .tarjeta-valor + .tarjeta-valor { border-top: 1px solid var(--borde-suave); border-left: 0; }
       .contenido-pie { flex-direction: column; }
     }
-  
-    /* ================================================================
-       BOTÓN FLOTANTE "IR ARRIBA" (BACK TO TOP).
-       APARECE SUAVEMENTE AL DESPLAZARSE 300px HACIA ABAJO.
-       ================================================================ */
+
     .boton-arriba {
       position: fixed;
       z-index: 99;
@@ -879,8 +760,7 @@
       justify-content: center;
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 50%;
-      background: rgba(10, 10, 10, 0.85);
-      backdrop-filter: blur(8px);
+      background: rgba(12, 12, 12, 0.92);
       color: var(--color-acento);
       cursor: pointer;
       opacity: 0;
@@ -900,7 +780,6 @@
       background: radial-gradient(ellipse at center, #e50914 30%, #8b0007 80%) !important;
       border-radius: 50px;
       border: none !important;
-      border-color: var(--color-rojo);
       transform: translateY(-3px);
     }
 
@@ -924,9 +803,6 @@
       .boton-arriba svg { width: 18px; height: 18px; }
     }
 
-    /* ================================================================
-       BOTÓN FLOTANTE DE WHATSAPP: CONTACTO DIRECTO CON MENSAJE PREDETERMINADO.
-       ================================================================ */
     .boton-whatsapp {
       position: fixed;
       z-index: 99;
@@ -977,19 +853,14 @@
       }
       .boton-whatsapp svg { width: 22px; height: 22px; }
     }
-</style>
+  </style>
 </head>
 
 <body>
-  <!-- ================================================================
-       INICIO DEL MENÚ DE NAVEGACIÓN.
-       CAMBIA LOS ENLACES DE ABAJO PARA REDIRECCIONAR A TUS SUBPÁGINAS.
-       ================================================================ -->
   <header class="encabezado">
     <nav class="barra-navegacion contenedor" aria-label="Navegación principal">
-      <!-- LOGOTIPO: REEMPLAZA logo.png POR TU ARCHIVO SI LO ACTUALIZAS -->
       <a class="logo" href="https://polarimex.com/" aria-label="Ir al inicio de Polarimex">
-        <img loading="lazy"  class="logo-imagen" src="Logo.png" alt="Polarimex">
+        <img class="logo-imagen" src="Logo.png" alt="Polarimex">
         <span>POLARIMEX</span>
       </a>
       <div class="enlaces-navegacion" id="enlaces-navegacion">
@@ -1000,7 +871,6 @@
         <a href="seguridad.html">SEGURIDAD</a>
       </div>
       <a class="boton" href="#contacto">Contáctanos</a>
-      <!-- BOTÓN MENÚ HAMBURGUESA: SOLO VISIBLE EN PANTALLAS PEQUEÑAS -->
       <button class="boton-menu" id="boton-menu" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="enlaces-navegacion">
         <span class="linea-menu"></span>
         <span class="linea-menu"></span>
@@ -1010,58 +880,39 @@
   </header>
 
   <main>
-    <!-- ================================================================
-         INICIO DEL CARRUSEL HERO.
-         PARA AGREGAR UNA NUEVA DIAPOSITIVA: COPIA UN BLOQUE COMPLETO
-         <div class="carrusel-slide">...</div> Y PÉGALO ANTES DEL CIERRE
-         DE .carrusel-track. LUEGO AGREGA UN <button class="punto">
-         ADICIONAL EN .puntos-carrusel Y ACTUALIZA EL JS SI ES NECESARIO.
-         ================================================================ -->
     <section class="hero-carrusel" id="inicio" aria-label="Carrusel principal de Polarimex" aria-roledescription="carrusel">
       <div class="carrusel-track" id="carrusel-track">
-
-        <!-- ============ DIAPOSITIVA 1 ============ -->
-        <!-- EDITAR TEXTO E IMAGEN DE LA DIAPOSITIVA 1 AQUÍ -->
         <div class="carrusel-slide activa" data-slide="0">
-          <img class="imagen-hero" src="Carro1.jpg" alt="Vehículo con polarizado de seguridad instalado por Polarimex">
+          <img class="imagen-hero" src="Carro1.webp" alt="Vehículo con polarizado de seguridad instalado por Polarimex">
           <div class="contenedor contenido-hero">
             <p class="subtitulo-hero">ELEGANCIA</p>
             <h1 class="titulo-hero">Polarizado y<br>Blindaje Ligero</h1>
             <br><br>
-          <!--  <p class="texto-hero">Protección, confort y estilo para tu vehículo o inmueble con las mejores marcas del mercado.</p> -->
             <a class="boton boton-hero" href="#contacto">Solicitar Cotización</a>
           </div>
         </div>
-        
-        <!-- ============ DIAPOSITIVA 2 ============ -->
-        <!-- EDITAR TEXTO E IMAGEN DE LA DIAPOSITIVA 2 AQUÍ -->
+
         <div class="carrusel-slide" data-slide="1">
-          <img class="imagen-hero" src="Edificio1.png" alt="Instalación profesional de película de seguridad en fachada de cristal">
+          <img class="imagen-hero" src="Edificio1.webp" loading="lazy" decoding="async" alt="Instalación profesional de película de seguridad en fachada de cristal">
           <div class="contenedor contenido-hero">
             <p class="subtitulo-hero">SEGURIDAD</p>
             <h1 class="titulo-hero">Confort y<br>Privacidad</h1>
             <br><br>
-          <!--  <p class="texto-hero">Reduce el calor, los rayos UV y refuerza tus cristales con tecnología de última generación.</p> -->
             <a class="boton boton-hero" href="#contacto">Solicitar Cotización</a>
           </div>
         </div>
 
-        <!-- ============ DIAPOSITIVA 3 ============ -->
-        <!-- EDITAR TEXTO E IMAGEN DE LA DIAPOSITIVA 3 AQUÍ -->
         <div class="carrusel-slide" data-slide="2">
-          <img class="imagen-hero" src="Ventanas de colores1.png" alt="Instalación de película decorativa en oficina comercial">
+          <img class="imagen-hero" src="Ventanas de colores1.webp" loading="lazy" decoding="async" alt="Instalación de película decorativa en oficina comercial">
           <div class="contenedor contenido-hero">
             <p class="subtitulo-hero">DIVERSIDAD GRAFICA</p>
             <h1 class="titulo-hero">Diseño e<br>Imagen</h1>
             <br><br>
-          <!--  <p class="texto-hero">Trabajamos con las marcas más prestigiadas del mercado a los precios más competitivos.</p> -->
             <a class="boton boton-hero" href="#contacto">Solicitar Cotización</a>
           </div>
         </div>
-
       </div>
 
-      <!-- FLECHAS DE NAVEGACIÓN -->
       <button class="flecha-carrusel flecha-anterior" id="flecha-anterior" aria-label="Diapositiva anterior">
         <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
@@ -1069,7 +920,6 @@
         <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
       </button>
 
-      <!-- INDICADORES DE PUNTOS: UNO POR CADA DIAPOSITIVA -->
       <div class="puntos-carrusel" id="puntos-carrusel" role="tablist" aria-label="Seleccionar diapositiva">
         <button class="punto activo" data-punto="0" aria-label="Ir a la diapositiva 1"></button>
         <button class="punto" data-punto="1" aria-label="Ir a la diapositiva 2"></button>
@@ -1077,10 +927,6 @@
       </div>
     </section>
 
-    <!-- ================================================================
-         INICIO DE LA SECCIÓN ¿QUIÉNES SOMOS?
-         PERSONALIZA ESTOS PÁRRAFOS CON LA HISTORIA O SERVICIOS DE LA MARCA.
-         ================================================================ -->
     <section class="quienes-somos" id="quienes-somos" aria-labelledby="titulo-quienes-somos">
       <div class="contenedor rejilla-presentacion">
         <div data-animar>
@@ -1095,10 +941,6 @@
       </div>
     </section>
 
-    <!-- ================================================================
-         INICIO DE LA SECCIÓN MISIÓN Y VISIÓN.
-         DOS BLOQUES INDEPENDIENTES PARA EDITAR EL PROPÓSITO DE LA EMPRESA.
-         ================================================================ -->
     <section class="mision-vision" aria-label="Misión y visión de Polarimex">
       <div class="contenedor">
         <p class="etiqueta" data-animar>NUESTRO COMPROMISO</p>
@@ -1116,30 +958,39 @@
         </div>
       </div>
     </section>
-    <!-- === INICIO DE CONTACTO: ACTUALIZA LOS DATOS CUANDO SEA NECESARIO === -->
+
     <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
       <div class="contenedor rejilla-contacto">
-        <!-- === COLUMNA 1: INFORMACIÓN DIRECTA Y UBICACIÓN === -->
         <div data-animar>
-          <p class="etiqueta">CONTACTO</p><h2 class="titulo-seccion" id="titulo-contacto">Asesoría gratuita y sin compromiso</h2>
+          <p class="etiqueta">CONTACTO</p>
+          <h2 class="titulo-seccion" id="titulo-contacto">Asesoría gratuita y sin compromiso</h2>
           <p class="texto-contacto">Si tienes dudas con respecto al polarizado, ya sea, de control solar, decorativo o de seguridad, en Polarimex estamos dispuestos a brindarte asesoría y cotización del servicio que ofrecemos sin costo y sin compromiso.</p>
-          <!-- CAMBIA AQUÍ LA DIRECCIÓN FÍSICA DE LA EMPRESA. -->
-          <div class="bloque-datos"><h3 class="titulo-dato">Dirección</h3><p>Tuxtla Gutiérrez, Chiapas.</p><p>Calzada al Sumidero, Mz. 125 Lte. 10A Col. 17 de Mayo, C.P. 29019.</p></div>
-          <!-- CAMBIA AQUÍ EL TELÉFONO Y CORREO DE CONTACTO. LOS SVG SON ICONOS OUTLINE EDITABLES. -->
-          <div class="bloque-datos"><h3 class="titulo-dato">Datos directos</h3><a class="enlace-dato" href="tel:+529611460138"><svg class="icono-outline" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.79.62 2.65a2 2 0 0 1-.45 2.11L8 9.76a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.86.29 1.75.5 2.65.62A2 2 0 0 1 22 16.92z"/></svg>+52 (961) 146 01 38&nbsp;&nbsp;</a><a class="enlace-dato" href="mailto:polarizadosmexico@gmail.com"><svg class="icono-outline" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>polarizadosmexico@gmail.com</a></div>
-          <!-- === CÓMO CAMBIAR EL MAPA: 1) Busca tu negocio en Google Maps. 2) Pulsa Compartir. 3) Elige Insertar un mapa. 4) Copia el enlace dentro de src="..." y reemplaza SOLO el valor de src de este iframe. === -->
+          <div class="bloque-datos">
+            <h3 class="titulo-dato">Dirección</h3>
+            <p>Tuxtla Gutiérrez, Chiapas.</p>
+            <p>Calzada al Sumidero, Mz. 125 Lte. 10A Col. 17 de Mayo, C.P. 29019.</p>
+          </div>
+          <div class="bloque-datos">
+            <h3 class="titulo-dato">Datos directos</h3>
+            <a class="enlace-dato" href="tel:+529611460138">
+              <svg class="icono-outline" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.79.62 2.65a2 2 0 0 1-.45 2.11L8 9.76a16 16 0 0 0 6 6l1.28-1.28a2 2 0 0 1 2.11-.45c.86.29 1.75.5 2.65.62A2 2 0 0 1 22 16.92z"/></svg>
+              +52 (961) 146 01 38&nbsp;&nbsp;
+            </a>
+            <a class="enlace-dato" href="mailto:polarizadosmexico@gmail.com">
+              <svg class="icono-outline" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>
+              polarizadosmexico@gmail.com
+            </a>
+          </div>
           <br>
           <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1606.0020235370835!2d-93.0991216209669!3d16.789702409004935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ecd8aa1594ded7%3A0xf6a019c6ccdc6295!2sPOLARIMEX!5e0!3m2!1ses!2smx!4v1785957281939!5m2!1ses!2smx" width="548" height="210" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
-        <!-- === COLUMNA 2: FORMULARIO DE COTIZACIÓN === -->
-        <div class="formulario-cotizacion" data-animar style="--retraso: 200ms"><p class="etiqueta">COTIZACIÓN</p><h2 class="titulo-seccion">Solicita tu cotización</h2>
-          <!-- CAMBIA ESTE CORREO POR EL DE TU EMPRESA PARA QUE TE LLEGUEN LAS COTIZACIONES -->
-          <!-- FormSubmit enviará los datos a este correo. La primera vez, confirma la activación desde el correo recibido. -->
+
+        <div class="formulario-cotizacion" data-animar style="--retraso: 200ms">
+          <p class="etiqueta">COTIZACIÓN</p>
+          <h2 class="titulo-seccion">Solicita tu cotización</h2>
           <form id="form-cotizacion">
-            <!-- HONEYPOT: CAMPO INVISIBLE ANTI-SPAM (LOS ROBOTS LO LLENAN, LOS HUMANOS NO) -->
             <input type="text" name="honeypot" class="honeypot" tabindex="-1" autocomplete="off">
 
-            <!-- FILA 1: NOMBRE Y APELLIDOS. -->
             <div class="fila-formulario">
               <div class="grupo-campo">
                 <label for="nombres">Nombre(s)</label>
@@ -1150,12 +1001,12 @@
                 <input id="apellidos" name="apellidos" type="text" autocomplete="family-name" required>
               </div>
             </div>
-            <!-- FILA 2: NÚMERO DE TELÉFONO. -->
+
             <div class="grupo-campo">
               <label for="telefono">Número de teléfono</label>
               <input id="telefono" name="telefono" type="tel" placeholder="+52 000 000 0000" autocomplete="tel" required>
             </div>
-            <!-- FILA 3: SERVICIO DE INTERÉS. -->
+
             <div class="grupo-campo">
               <label for="tipo-servicio">Tipo de servicio</label>
               <select id="tipo-servicio" name="servicio" required>
@@ -1167,7 +1018,7 @@
                 <option value="Seguridad">Seguridad</option>
               </select>
             </div>
-            <!-- FILA 4: NOTAS ADICIONALES. -->
+
             <div class="grupo-campo">
               <label for="notas">Notas</label>
               <textarea id="notas" name="notas" placeholder="Cuéntanos brevemente qué necesitas."></textarea>
@@ -1177,15 +1028,9 @@
           </form>
         </div>
       </div>
-    </section><button class="boton-arriba" id="boton-arriba" aria-label="Volver arriba al inicio de la página">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-  </button>
-</main>
+    </section>
+  </main>
 
-  <!-- ================================================================
-       INICIO DEL PIE DE PÁGINA.
-       REEMPLAZA ESTOS MARCADORES POR LOS DATOS REALES DE POLARIMEX.
-       ================================================================ -->
   <footer class="pie-pagina">
     <div class="contenedor contenido-pie">
       <span>© 2026 POLARIMEX. Todos los derechos reservados.</span>
@@ -1193,14 +1038,10 @@
     </div>
   </footer>
 
-  <!-- ================================================================
-       LÓGICA DEL CARRUSEL HERO.
-       - VELOCIDAD DE CAMBIO AUTOMÁTICO: MODIFICA "duracionSlide" (en ms).
-       - PAUSA AL PASAR EL MOUSE: CONTROLADA MÁS ABAJO.
-       ================================================================ -->
   <script>
     (function () {
       const track = document.getElementById('carrusel-track');
+      if (!track) return;
       const slides = Array.from(track.querySelectorAll('.carrusel-slide'));
       const puntos = Array.from(document.querySelectorAll('.punto'));
       const btnAnterior = document.getElementById('flecha-anterior');
@@ -1208,43 +1049,32 @@
 
       let indiceActual = 0;
       const totalSlides = slides.length;
-
-      // CAMBIA ESTE VALOR PARA AJUSTAR CADA CUÁNTO SE MUEVE AUTOMÁTICAMENTE (EN MILISEGUNDOS)
       const duracionSlide = 9000;
+      const duracionTransicion = 700;
 
-      // DURACIÓN DEL DESVANECIMIENTO ENTRE DIAPOSITIVAS (DEBE COINCIDIR CON EL CSS: 900ms)
-      const duracionTransicion = 900;
-
-      let temporizador = null;      // ID DEL TEMPORIZADOR ACTIVO (SOLO UNO A LA VEZ)
-      let mouseEncima = false;      // EVITA CREAR TIMERS MIENTRAS EL CURSOR ESTÁ SOBRE EL CARRUSEL
-      let enTransicion = false;     // BLOQUEA CAMBIOS SOLAPADOS (CLICS MUY SEGUIDOS)
+      let temporizador = null;
+      let mouseEncima = false;
+      let enTransicion = false;
 
       function irASlide(indice) {
-        // SI YA HAY UNA TRANSICIÓN EN CURSO, SE IGNORA LA PETICIÓN (EVITA SALTOS BRUSCOS)
         if (enTransicion) return;
-
         const nuevoIndice = (indice + totalSlides) % totalSlides;
         if (nuevoIndice === indiceActual) return;
 
         enTransicion = true;
-
         slides[indiceActual].classList.remove('activa');
-        puntos[indiceActual].classList.remove('activo');
+        if (puntos[indiceActual]) puntos[indiceActual].classList.remove('activo');
 
         indiceActual = nuevoIndice;
-
         slides[indiceActual].classList.add('activa');
-        puntos[indiceActual].classList.add('activo');
+        if (puntos[indiceActual]) puntos[indiceActual].classList.add('activo');
 
-        // LIBERA EL BLOQUEO CUANDO TERMINA EL DESVANECIMIENTO
         setTimeout(function () { enTransicion = false; }, duracionTransicion);
       }
 
       function siguienteSlide() { irASlide(indiceActual + 1); }
       function anteriorSlide() { irASlide(indiceActual - 1); }
 
-      // IMPORTANTE: SIEMPRE LIMPIA EL TEMPORIZADOR ANTERIOR ANTES DE CREAR UNO NUEVO.
-      // ASÍ NUNCA SE ACUMULAN VARIOS INTERVALOS CORRIENDO A LA VEZ.
       function iniciarAutoplay() {
         detenerAutoplay();
         if (mouseEncima || document.hidden) return;
@@ -1258,32 +1088,27 @@
         }
       }
 
-      function reiniciarAutoplay() {
-        iniciarAutoplay();
-      }
+      function reiniciarAutoplay() { iniciarAutoplay(); }
 
-      // BOTONES DE NAVEGACIÓN MANUAL
-      btnSiguiente.addEventListener('click', () => { siguienteSlide(); reiniciarAutoplay(); });
-      btnAnterior.addEventListener('click', () => { anteriorSlide(); reiniciarAutoplay(); });
+      if (btnSiguiente) btnSiguiente.addEventListener('click', () => { siguienteSlide(); reiniciarAutoplay(); });
+      if (btnAnterior) btnAnterior.addEventListener('click', () => { anteriorSlide(); reiniciarAutoplay(); });
 
-      // CLIC EN LOS PUNTOS PARA IR DIRECTO A UNA DIAPOSITIVA
       puntos.forEach((punto, i) => {
         punto.addEventListener('click', () => { irASlide(i); reiniciarAutoplay(); });
       });
 
-      // PAUSA EL CAMBIO AUTOMÁTICO CUANDO EL MOUSE ESTÁ SOBRE EL CARRUSEL
       const heroCarrusel = document.querySelector('.hero-carrusel');
-      heroCarrusel.addEventListener('mouseenter', function () {
-        mouseEncima = true;
-        detenerAutoplay();
-      });
-      heroCarrusel.addEventListener('mouseleave', function () {
-        mouseEncima = false;
-        iniciarAutoplay();
-      });
+      if (heroCarrusel) {
+        heroCarrusel.addEventListener('mouseenter', function () {
+          mouseEncima = true;
+          detenerAutoplay();
+        });
+        heroCarrusel.addEventListener('mouseleave', function () {
+          mouseEncima = false;
+          iniciarAutoplay();
+        });
+      }
 
-      // PAUSA AL CAMBIAR DE PESTAÑA: EVITA QUE SE ACUMULEN CAMBIOS Y SALTE VARIAS
-      // DIAPOSITIVAS DE GOLPE AL REGRESAR A LA PÁGINA.
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) {
           detenerAutoplay();
@@ -1296,20 +1121,15 @@
     })();
   </script>
 
-  <!-- ================================================================
-       EFECTOS GLOBALES PREMIUM:
-       - ENCABEZADO: SE VUELVE SÓLIDO CON DESENFOQUE AL HACER SCROLL.
-       - ENTRADAS SUAVES: LOS ELEMENTOS CON data-animar APARECEN AL VERSE.
-       ================================================================ -->
   <script>
     (function () {
-      // ENCABEZADO: ACTIVA/DESACTIVA LA CLASE .fijo AL HACER SCROLL
       const encabezado = document.querySelector('.encabezado');
-      const actualizarEncabezado = () => encabezado.classList.toggle('fijo', window.scrollY > 60);
-      window.addEventListener('scroll', actualizarEncabezado, { passive: true });
-      actualizarEncabezado();
+      if (encabezado) {
+        const actualizarEncabezado = () => encabezado.classList.toggle('fijo', window.scrollY > 60);
+        window.addEventListener('scroll', actualizarEncabezado, { passive: true });
+        actualizarEncabezado();
+      }
 
-      // ANIMACIONES DE ENTRADA: [data-animar] aparece al entrar en pantalla
       document.body.classList.add('js-animaciones');
       const elementosAnimables = document.querySelectorAll('[data-animar]');
       if ('IntersectionObserver' in window) {
@@ -1326,16 +1146,14 @@
         document.body.classList.remove('js-animaciones');
       }
 
-      // MENÚ HAMBURGUESA: ABRE/CIERRA EL PANEL DE NAVEGACIÓN EN MÓVIL
       const botonMenu = document.getElementById('boton-menu');
-      if (botonMenu) {
+      if (botonMenu && encabezado) {
         botonMenu.addEventListener('click', () => {
           const abierto = encabezado.classList.toggle('menu-abierto');
           botonMenu.classList.toggle('activo', abierto);
           botonMenu.setAttribute('aria-expanded', abierto ? 'true' : 'false');
         });
 
-        // CIERRA EL MENÚ AL TOCAR CUALQUIER ENLACE DEL PANEL
         encabezado.querySelectorAll('.enlaces-navegacion a, .boton').forEach((enlace) => {
           enlace.addEventListener('click', () => {
             encabezado.classList.remove('menu-abierto');
@@ -1345,11 +1163,9 @@
         });
       }
 
-      // BOTÓN FLOTANTE "IR ARRIBA": MUESTRA/OCULTA SEGÚN SCROLL Y DESPLAZA SUAVE
-      (function () {
-        var botonArriba = document.getElementById('boton-arriba');
-        if (!botonArriba) return;
-        var alternarBoton = function () {
+      const botonArriba = document.getElementById('boton-arriba');
+      if (botonArriba) {
+        const alternarBoton = function () {
           botonArriba.classList.toggle('visible', window.scrollY > 300);
         };
         window.addEventListener('scroll', alternarBoton, { passive: true });
@@ -1357,72 +1173,49 @@
         botonArriba.addEventListener('click', function () {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-      })();
+      }
     })();
   </script>
 
-  <!-- ================================================================
-       BOTONES FLOTANTES: WHATSAPP + IR ARRIBA.
-       UBICACIÓN: FUERA DE <main>, DIRECTAMENTE EN <body>.
-       ================================================================ -->
-
-  <!-- BOTÓN WHATSAPP: EDITAR NÚMERO Y MENSAJE AQUÍ -->
   <a class="boton-whatsapp" href="https://wa.me/529611460138?text=Hola,%20me%20gustaría%20solicitar%20una%20cotización%20para%20un%20servicio%20de%20polarizado." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" style="display:flex;visibility:visible;opacity:1;">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
 
-  <!-- BOTÓN IR ARRIBA -->
   <button class="boton-arriba" id="boton-arriba" aria-label="Volver arriba al inicio de la página">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
-  <!-- ================================================================
-       JAVASCRIPT: ENVÍO DEL FORMULARIO A GOOGLE SHEETS (GOOGLE APPS SCRIPT).
-       PROCESA EL FORMULARIO SIN RECARGAR Y REDIRIGE A GRACIAS.HTML.
-       ================================================================ -->
   <script>
- (function () {
-  const formulario = document.getElementById('form-cotizacion');
+    (function () {
+      const formulario = document.getElementById('form-cotizacion');
+      if (!formulario) return;
 
-  formulario.addEventListener('submit', function (e) {
-    e.preventDefault(); // 1. Evita que la página se recargue
+      formulario.addEventListener('submit', function (e) {
+        e.preventDefault();
 
-    // 🛡️ VALIDACIÓN HONEYPOT ANTI-SPAM
-    // Si el campo invisible tiene algo de texto, asumimos que es un bot y no enviamos nada a Google
-    var honeypot = formulario.querySelector('input[name="honeypot"]').value;
-    if (honeypot !== "") {
-      console.log("Spam detectado localmente.");
-      window.location.href = 'gracias.html'; // Lo mandamos aquí para despistarlo
-      return; // Detiene por completo la ejecución del código
-    }
+        const honeypot = formulario.querySelector('input[name="honeypot"]');
+        if (honeypot && honeypot.value !== "") {
+          window.location.href = 'gracias.html';
+          return;
+        }
 
-    // PEGA AQUÍ LA URL DE TU APLICACIÓN WEB DE GOOGLE APPS SCRIPT
-    var url = 'https://script.google.com/macros/s/AKfycbwQSaTEZi4NMZfZ9qq9TRYttaTTWMR8DXRr9OWCMZ-joGA22vdMEhCGrRT4UdNSS9ah/exec';
+        const url = 'https://script.google.com/macros/s/AKfycbwQSaTEZi4NMZfZ9qq9TRYttaTTWMR8DXRr9OWCMZ-joGA22vdMEhCGrRT4UdNSS9ah/exec';
+        const datos = new FormData(formulario);
 
-    var datos = new FormData(formulario); // 2. Toma los datos del formulario
-
-    fetch(url, {
-      method: 'POST',
-      body: datos,
-      mode: 'no-cors' // 3. Evita bloqueos de CORS por parte del navegador
-    })
-    .then(function () {
-      window.location.href = 'gracias.html';
-    })
-    .catch(function (error) {
-      console.error('Error al enviar:', error);
-      alert('Hubo un error al enviar. Intenta de nuevo.');
-    });
-  });
-})();
+        fetch(url, {
+          method: 'POST',
+          body: datos,
+          mode: 'no-cors'
+        })
+        .then(function () {
+          window.location.href = 'gracias.html';
+        })
+        .catch(function (error) {
+          console.error('Error al enviar:', error);
+          alert('Hubo un error al enviar. Intenta de nuevo.');
+        });
+      });
+    })();
   </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
