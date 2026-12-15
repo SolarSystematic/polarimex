@@ -5,81 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Polarimex - Películas Decorativas y Diseños Especiales.">
   <title>Decorativa | Polarimex</title>
-  <link rel="icon" type="image/png" href="Logo pestaña mini.png">
-  
-  <!-- TIPOGRAFÍAS PREMIUM (GOOGLE FONTS): CAMBIA LAS FAMILIAS AQUÍ SI LO DESEAS -->
+  <link rel="icon" type="image/webp" href="Logo pestaña mini.webp">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* ================================================================
-       CONFIGURACIÓN GLOBAL: EDITA ESTAS VARIABLES PARA CAMBIAR TODA
-       LA APARIENCIA DEL SITIO DESDE UN ÚNICO LUGAR.
-       (MISMAS VARIABLES QUE EL RESTO DEL SITIO PARA MANTENER CONSISTENCIA)
-       ================================================================ */
     :root {
-      --color-principal: var(--mi-degradado); /* Fondo negro y elementos con más fuerza visual. */
-      --color-secundario: #161616; /* Fondo gris oscuro de secciones y tarjetas. */
-      --color-acento: #ffffff; /* Blanco para textos principales y contrastes. */
-      --color-texto-mutado: #c9c9c9; /* Gris claro para textos secundarios. */
-      --color-rojo: #ff1a1a; /* Rojo de acento para detalles y hover. */
-      --fuente-principal: 'Manrope', sans-serif; /* Cambia aquí la fuente de toda la web. */
-      --fuente-titulos: 'Sora', sans-serif; /* Fuente premium de títulos y encabezados. */
-      --ancho-contenido: 1200px; /* Ancho máximo del contenido central. */
-      --espaciado-seccion: 7rem; /* Aire vertical entre secciones de escritorio. */
-      --borde-suave: rgba(255, 255, 255, 0.16); /* Color de líneas y separadores. */
-      --mi-degradado: linear-gradient(90deg, #200000, #ff0000); /* Degradado insignia de la marca. */
-      --degradado-sutil: linear-gradient(135deg, #161616, #2b0000); /* Degradado suave para paneles diagonales. */
-      --sombra-suave: 0 24px 60px rgba(0, 0, 0, 0.5); /* Sombra grande para paneles y formularios. */
-      --sombra-carta: 0 12px 32px rgba(0, 0, 0, 0.35); /* Sombra media para tarjetas. */
-      --sombra-roja: 0 14px 34px rgba(255, 0, 0, 0.28); /* Resplandor rojo para botones. */
-      --radio-suave: 18px; /* Radio de esquinas redondeadas de tarjetas. */
-      --radio-pequeno: 10px; /* Radio de esquinas de campos e imágenes. */
-      --transicion: 280ms cubic-bezier(0.22, 0.61, 0.36, 1); /* Curva de animación premium. */
+      --color-principal: var(--mi-degradado);
+      --color-secundario: #161616;
+      --color-acento: #ffffff;
+      --color-texto-mutado: #c9c9c9;
+      --color-rojo: #ff1a1a;
+      --fuente-principal: 'Manrope', sans-serif;
+      --fuente-titulos: 'Sora', sans-serif;
+      --ancho-contenido: 1200px;
+      --espaciado-seccion: 7rem;
+      --borde-suave: rgba(255, 255, 255, 0.16);
+      --mi-degradado: linear-gradient(90deg, #200000, #ff0000);
+      --degradado-sutil: linear-gradient(135deg, #161616, #2b0000);
+      --sombra-suave: 0 24px 60px rgba(0, 0, 0, 0.5);
+      --sombra-carta: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --sombra-roja: 0 14px 34px rgba(255, 0, 0, 0.28);
+      --radio-suave: 18px;
+      --radio-pequeno: 10px;
+      --transicion: 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
     }
 
-    /* ================================================================
-       RESETEO BÁSICO: EVITA MÁRGENES IMPREVISTOS DEL NAVEGADOR.
-       ================================================================ */
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
 
     body {
       margin: 0;
+      overflow-x: clip;
       background: var(--color-principal);
       color: var(--color-acento);
       font-family: var(--fuente-principal);
       line-height: 1.7;
-      overflow-x: hidden; /* EVITA SCROLL HORIZONTAL POR LOS RECORTES DIAGONALES */
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* TEXTO SELECCIONADO Y BARRA DE DESPLAZAMIENTO: DETALLES PREMIUM */
     ::selection { background: var(--color-rojo); color: #ffffff; }
 
     ::-webkit-scrollbar { width: 10px; }
     ::-webkit-scrollbar-track { background: #0a0a0a; }
-    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #4d0000, #ff0000); border-radius: 999px; border: 2px solid #0a0a0a; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #4d0000, #ff0000);
+      border-radius: 999px;
+      border: 2px solid #0a0a0a;
+    }
 
     img { display: block; max-width: 100%; }
 
     a { color: inherit; text-decoration: none; }
 
-    /* MARGEN SUPERIOR PARA QUE LOS ANCLAJES NO QUEDEN PEGADOS AL MENÚ */
+    a, button { touch-action: manipulation; }
+
     section[id] { scroll-margin-top: 90px; }
 
-    /* ================================================================
-       CLASES REUTILIZABLES.
-       ================================================================ */
     .contenedor {
       width: min(100% - 3rem, var(--ancho-contenido));
       margin-inline: auto;
     }
 
-    /* ETIQUETA CON BARRA DE ACENTO ROJO DECORATIVA */
     .etiqueta {
       margin: 0 0 1rem;
       color: var(--color-texto-mutado);
@@ -104,13 +98,12 @@
       max-width: 760px;
       margin: 0;
       font-family: var(--fuente-titulos);
-      font-size: clamp(2.2rem, 5vw, 4.5rem);
-      line-height: 1.05;
-      letter-spacing: -0.045em;
+      font-size: clamp(1.95rem, 5vw, 4.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
       text-wrap: balance;
     }
 
-    /* BOTÓN PÍLDORA CON BRILLO DESLIZANTE Y RESPLANDOR ROJO */
     .boton {
       position: relative;
       overflow: hidden;
@@ -119,11 +112,9 @@
       justify-content: center;
       min-height: 48px;
       padding: 0.8rem 1.7rem;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 999px;
-      background: radial-gradient(ellipse at center, #e50914 30%, #8b0007 80%) !important;
+      border: none;
       border-radius: 50px;
-      border: none !important;
+      background: radial-gradient(ellipse at center, #e50914 30%, #8b0007 80%);
       color: #ffffff;
       font-family: var(--fuente-titulos);
       font-size: 0.75rem;
@@ -132,7 +123,7 @@
       text-transform: uppercase;
       box-shadow: var(--sombra-roja);
       cursor: pointer;
-      transition: transform var(--transicion), box-shadow var(--transicion), background var(--transicion);
+      transition: transform var(--transicion), box-shadow var(--transicion);
     }
 
     .boton::before {
@@ -142,9 +133,10 @@
       left: -80%;
       width: 60%;
       height: 100%;
-      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
       transform: skewX(-20deg);
       transition: left 600ms ease;
+      pointer-events: none;
     }
 
     .boton:hover,
@@ -154,64 +146,55 @@
     }
 
     .boton:hover::before { left: 140%; }
-
     .boton:active { transform: translateY(-1px); }
-
     .boton:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 3px; }
 
     /* ================================================================
-       INICIO DEL ENCABEZADO Y MENÚ DE NAVEGACIÓN.
-       MISMO MENÚ QUE EL RESTO DEL SITIO.
+       ENCABEZADO Y MENÚ DE NAVEGACIÓN
        ================================================================ */
     .encabezado {
       position: absolute;
-      z-index: 10;
+      z-index: 20;
       top: 0;
+      left: 0;
       width: 100%;
       border-bottom: 1px solid var(--borde-suave);
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.2));
-      transition: background var(--transicion), box-shadow var(--transicion), backdrop-filter var(--transicion);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.35));
+      transition: background var(--transicion), box-shadow var(--transicion);
     }
 
-    /* AL HACER SCROLL EL MENÚ SE VUELVE SÓLIDO CON DESENFOQUE (VER JS) */
     .encabezado.fijo {
-      background: rgba(8, 8, 8, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      background: rgba(10, 10, 10, 0.96);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
     }
 
     .barra-navegacion {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 2rem;
+      gap: 1.5rem;
       min-height: 88px;
-      background: transparent;
     }
 
     .logo {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       flex-shrink: 0;
       font-family: var(--fuente-titulos);
       font-size: 1.1rem;
       font-weight: 800;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.22em;
       transition: transform var(--transicion);
     }
 
     .logo:hover { transform: scale(1.03); }
 
-    /* LOGOTIPO: AJUSTA LA ALTURA AQUÍ PARA HACERLO MÁS GRANDE O PEQUEÑO */
     .logo-imagen {
       height: 44px;
       width: auto;
-      display: block;
     }
 
-    /* NOMBRE DE LA MARCA CON DEGRADADO PREMIUM */
     .logo span {
       background: linear-gradient(90deg, #ffffff, #ffb3b3);
       -webkit-background-clip: text;
@@ -236,7 +219,6 @@
       transition: color 180ms ease;
     }
 
-    /* SUBRAYADO ANIMADO QUE SE DESPLIEGA BAJO CADA ENLACE */
     .enlaces-navegacion a::after {
       content: '';
       position: absolute;
@@ -256,33 +238,27 @@
     .enlaces-navegacion a:hover::after,
     .enlaces-navegacion a:focus-visible::after { transform: scaleX(1); }
 
-    /* Enlace activo: resalta la página actual dentro del menú */
     .enlaces-navegacion a[aria-current="page"] { color: var(--color-acento); }
     .enlaces-navegacion a[aria-current="page"]::after { transform: scaleX(1); }
 
-    /* ================================================================
-       BOTÓN MENÚ HAMBURGUESA (☰): SE MUESTRA SOLO EN PANTALLAS
-       PEQUEÑAS DENTRO DE @media (max-width: 768px). LAS TRES LÍNEAS
-       SE TRANSFORMAN EN UNA "X" CUANDO EL MENÚ ESTÁ ABIERTO.
-       ================================================================ */
     .boton-menu {
       display: none;
       position: relative;
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       flex-shrink: 0;
       align-items: center;
       justify-content: center;
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       cursor: pointer;
       transition: background var(--transicion), border-color var(--transicion);
     }
 
     .boton-menu:hover,
     .boton-menu:focus-visible {
-      background: rgba(255, 0, 0, 0.2);
+      background: rgba(255, 0, 0, 0.22);
       border-color: var(--color-rojo);
     }
 
@@ -291,7 +267,7 @@
     .linea-menu {
       position: absolute;
       left: 50%;
-      width: 22px;
+      width: 20px;
       height: 2px;
       background: var(--color-acento);
       transform: translateX(-50%);
@@ -299,23 +275,21 @@
     }
 
     .linea-menu:nth-child(1) { top: 14px; }
-    .linea-menu:nth-child(2) { top: 22px; }
-    .linea-menu:nth-child(3) { top: 30px; }
+    .linea-menu:nth-child(2) { top: 21px; }
+    .linea-menu:nth-child(3) { top: 28px; }
 
-    /* TRANSFORMACIÓN A "X" CUANDO EL MENÚ ESTÁ ABIERTO */
-    .boton-menu.activo .linea-menu:nth-child(1) { top: 22px; transform: translateX(-50%) rotate(45deg); }
+    .boton-menu.activo .linea-menu:nth-child(1) { top: 21px; transform: translateX(-50%) rotate(45deg); }
     .boton-menu.activo .linea-menu:nth-child(2) { opacity: 0; }
-    .boton-menu.activo .linea-menu:nth-child(3) { top: 22px; transform: translateX(-50%) rotate(-45deg); }
+    .boton-menu.activo .linea-menu:nth-child(3) { top: 21px; transform: translateX(-50%) rotate(-45deg); }
 
     /* ================================================================
-       INICIO DE LA SECCIÓN HERO DE DECORATIVA.
-       IMAGEN PRINCIPAL DE ANCHO COMPLETO CON TÍTULO SUPERPUESTO.
+       SECCIÓN HERO DE DECORATIVA
        ================================================================ */
     .hero {
       position: relative;
       isolation: isolate;
       min-height: 600px;
-      padding: 160px 0 4rem;
+      padding: 150px 0 4rem;
       display: grid;
       align-items: end;
       overflow: hidden;
@@ -329,8 +303,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 100%;
-      filter: saturate(120%);
+      object-position: center;
     }
 
     .hero::after {
@@ -338,57 +311,61 @@
       position: absolute;
       z-index: -1;
       inset: 0;
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0.4) 15%, rgba(0, 0, 0, 0.1) 70%), 
-      linear-gradient(0deg, rgba(0, 0, 0, 0.4), transparent 55%);
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 15%, rgba(0, 0, 0, 0.18) 72%),
+        linear-gradient(0deg, rgba(0, 0, 0, 0.52), transparent 55%);
     }
 
     .contenido-hero { max-width: 820px; }
 
     .subtitulo-hero {
-      margin: 0 0 1.25rem;
+      margin: 0 0 1rem;
       color: var(--color-texto-mutado);
       font-family: var(--fuente-titulos);
-      font-size: clamp(0.78rem, 1.5vw, 0.95rem);
+      font-size: clamp(0.75rem, 1.5vw, 0.95rem);
       font-weight: 700;
-      letter-spacing: 0.4em;
+      letter-spacing: 0.36em;
       text-transform: uppercase;
     }
 
     .titulo-hero {
       margin: 0;
       font-family: var(--fuente-titulos);
-      font-size: clamp(2.4rem, 6vw, 5.2rem);
+      font-size: clamp(2.35rem, 6vw, 5.2rem);
       line-height: 0.98;
       letter-spacing: -0.045em;
       text-wrap: balance;
     }
 
     /* ================================================================
-       RAMAS PRINCIPALES: REFLECTIVAS / DECORATIVAS / GRÁFICOS.
-       DISEÑO ASIMÉTRICO CON PANEL DE IMAGEN DIAGONAL QUE ALTERNA LADO.
+       RAMAS PRINCIPALES: REFLECTIVAS / DECORATIVAS / GRÁFICOS
        ================================================================ */
-    .rama { position: relative; padding: var(--espaciado-seccion) 0; overflow: hidden; }
+    .rama {
+      position: relative;
+      padding: var(--espaciado-seccion) 0;
+    }
+
     .rama:nth-child(odd) { background: var(--color-principal); }
     .rama:nth-child(even) { background: var(--color-secundario); }
 
-    /* 3. GRID EQUILIBRADO: ESPACIOS CONSISTENTES, SIN EMPALMES */
     .rejilla-rama {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-      gap: clamp(2.5rem, 5vw, 4rem); /* GAP UNIFORME Y GENEROSO */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+      gap: clamp(2.5rem, 5vw, 4rem);
       align-items: center;
     }
 
-    /* CUANDO LA IMAGEN VA A LA IZQUIERDA, INVERTIMOS EL ORDEN VISUAL */
-    .rama-imagen-izquierda .rejilla-rama { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); }
+    .rama-imagen-izquierda .rejilla-rama {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    }
+
     .rama-imagen-izquierda .panel-diagonal { order: -1; }
 
     .titulo-rama {
       margin: 0 0 1.25rem;
       font-family: var(--fuente-titulos);
-      font-size: clamp(2rem, 4.2vw, 3.4rem);
+      font-size: clamp(1.95rem, 4.2vw, 3.4rem);
       letter-spacing: -0.03em;
-      line-height: 1.02;
+      line-height: 1.04;
     }
 
     .texto-rama {
@@ -398,151 +375,94 @@
       font-size: clamp(1rem, 1.6vw, 1.15rem);
     }
 
-    /* ================================================================
-       1.C CONTENEDORES Y MARCOS UNIFORMES + 2. CORRECCIÓN OBJECT-FIT
-       - MARCO CON PROPORCIÓN FIJA (ASPECT-RATIO) + BORDE MINIMALISTA
-       - IMAGEN CON COVER + CENTER PARA EVITAR DEFORMACIÓN
-       ================================================================ */
+    /* Panel con recorte diagonal (sin box-shadow recortado que desperdicia pintura) */
     .panel-diagonal {
       position: relative;
+      display: block;
       width: 100%;
-      aspect-ratio: 4 / 3; /* PROPORCIÓN FIJA UNIFORME: CAMBIA A 1.15/1 o 16/10 SI PREFIERES */
+      aspect-ratio: 4 / 3;
       overflow: hidden;
       background: var(--degradado-sutil);
-      border: 1px solid var(--borde-suave);
       border-radius: var(--radio-suave);
-      box-shadow: var(--sombra-suave);
-      transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
-      /* EVITA QUE EL CONTENIDO ESTIRE EL MARCO */
-      display: block;
+      transition: transform var(--transicion);
     }
 
-    /* EL MARCO SE ELEVA CON SOMBRA MÁS PROFUNDA AL PASAR EL CURSOR */
-    .panel-diagonal:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.62);
-      border-color: rgba(255,255,255,0.25);
-    }
+    .panel-diagonal:hover { transform: translateY(-6px); }
 
-    /* 3. ALINEACIÓN Y EFECTO DIAGONAL SIMÉTRICO E INTENCIONAL */
-    /* RECORTE DIAGONAL HACIA LA DERECHA (IMAGEN A LA DERECHA -> CORTE EN LADO IZQ.) */
     .rama-imagen-derecha .panel-diagonal {
       clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
     }
 
-    /* RECORTE DIAGONAL HACIA LA IZQUIERDA (IMAGEN A LA IZQUIERDA -> CORTE EN LADO DER.) */
     .rama-imagen-izquierda .panel-diagonal {
       clip-path: polygon(0 0, 90% 0, 100% 100%, 0 100%);
     }
 
-    /* 2. IMAGEN 100% DENTRO DEL MARCO SIN DEFORMACIÓN */
     .panel-diagonal img {
       width: 100%;
       height: 100%;
-      object-fit: cover; /* EVITA ESTIRAMIENTO / APLASTAMIENTO */
-      object-position: center center; /* SIEMPRE CENTRADA */
-      display: block;
-      /* ANULA min-height ANTIGUO QUE DEFORMABA */
-      min-height: 0;
-      min-width: 0;
-      opacity: 0.9;
-      transition: transform 700ms ease, filter 500ms ease;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.94;
+      transition: transform 550ms ease;
     }
 
-    /* ZOOM Y RECUPERACIÓN DE COLOR SUTIL DENTRO DEL PANEL AL PASAR EL CURSOR */
-    .panel-diagonal:hover img {
-      transform: scale(1.05);
-    }
-
-    /* ACENTO ROJO DIAGONAL DETRÁS DEL PANEL PARA DAR PROFUNDIDAD */
-    .acento-diagonal {
-      position: absolute;
-      z-index: -1;
-      top: -6%;
-      bottom: -6%;
-      width: 60%;
-      background: var(--mi-degradado);
-      opacity: 0.35;
-    }
-
-    .rama-imagen-derecha .acento-diagonal {
-      right: -4%;
-      clip-path: polygon(20% 0, 100% 0, 80% 100%, 0% 100%);
-    }
-
-    .rama-imagen-izquierda .acento-diagonal {
-      left: -4%;
-      clip-path: polygon(0 0, 80% 0, 100% 100%, 20% 100%);
-    }
+    .panel-diagonal:hover img { transform: scale(1.04); }
 
     /* ================================================================
-       GALERÍA MODULAR: 3 FOTOGRAFÍAS DEMOSTRATIVAS POR CADA RAMA.
+       GALERÍA MODULAR POR RAMA
        ================================================================ */
-    .galeria-rama {
-      margin-top: clamp(3rem, 6vw, 5rem);
-    }
+    .galeria-rama { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 
     .etiqueta-galeria {
-      margin: 0 0 1.5rem;
+      margin: 0 0 1.35rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--borde-suave);
       color: var(--color-texto-mutado);
       font-family: var(--fuente-titulos);
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      border-top: 1px solid var(--borde-suave);
-      padding-top: 1.5rem;
     }
 
-    /* GALERÍA MÁS GRANDE: AHORA 2 COLUMNAS EN LUGAR DE 3 PARA QUE CADA
-       FOTO TENGA MÁS PRESENCIA. SI QUIERES VOLVER A 3 EN UNA FILA,
-       CAMBIA "repeat(2, minmax(0, 1fr))" POR "repeat(3, minmax(0, 1fr))" */
     .rejilla-galeria {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.75rem;
+      gap: 1.5rem;
     }
 
-    /* FOTOS CON ESQUINAS REDONDEADAS, SOMBRA Y ELEVACIÓN AL PASAR EL CURSOR */
     .foto-galeria {
-      position: relative;
+      margin: 0;
       overflow: hidden;
       border: 1px solid var(--borde-suave);
       border-radius: var(--radio-pequeno);
-      background: var(--color-secundario);
+      background: #121212;
       box-shadow: var(--sombra-carta);
-      transition: transform var(--transicion), box-shadow var(--transicion);
+      transition: transform var(--transicion);
     }
 
-    .foto-galeria:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--sombra-suave);
-    }
+    .foto-galeria:hover { transform: translateY(-5px); }
 
-    /* ALTURA DE CADA FOTO DE LA GALERÍA: UNIFORME + SIN DEFORMACIÓN */
     .foto-galeria img {
       width: 100%;
-      height: 300px;
+      height: 290px;
       object-fit: cover;
-      object-position: center center; /* CORRECCIÓN ANTI-DEFORACIÓN */
-      display: block;
-      transition: transform 600ms ease, filter 500ms ease;
+      object-position: center;
+      transition: transform 550ms ease;
     }
 
-    .foto-galeria:hover img {
-      transform: scale(1.06);
-    }
+    .foto-galeria:hover img { transform: scale(1.04); }
 
     .foto-galeria figcaption {
-      margin: 0.75rem 0 0;
-      padding: 0 0.4rem;
+      margin: 0;
+      padding: 0.75rem 0.9rem;
       color: var(--color-texto-mutado);
       font-size: 0.78rem;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
     /* ================================================================
-       INICIO DEL PIE DE PÁGINA.
+       PIE DE PÁGINA
        ================================================================ */
     .pie-pagina {
       position: relative;
@@ -551,7 +471,6 @@
       background-color: #111111;
     }
 
-    /* LÍNEA DE ACENTO DEGRADADO EN LA PARTE SUPERIOR DEL PIE */
     .pie-pagina::before {
       content: '';
       position: absolute;
@@ -565,20 +484,19 @@
     .contenido-pie {
       display: flex;
       justify-content: space-between;
-      gap: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
       color: var(--color-texto-mutado);
       font-size: 0.78rem;
     }
 
     /* ================================================================
-       ANIMACIONES DE ENTRADA AL HACER SCROLL:
-       AGREGA data-animar A CUALQUIER ELEMENTO Y APARECERÁ CON UN
-       EFECTO FADE-UP SUAVE. USA style="--retraso: 150ms" PARA ESCALONAR.
+       ANIMACIONES DE ENTRADA
        ================================================================ */
     .js-animaciones [data-animar] {
       opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 700ms ease var(--retraso, 0ms), transform 700ms ease var(--retraso, 0ms);
+      transform: translateY(18px);
+      transition: opacity 500ms ease var(--retraso, 0ms), transform 500ms ease var(--retraso, 0ms);
     }
 
     .js-animaciones [data-animar].visible {
@@ -586,158 +504,33 @@
       transform: translateY(0);
     }
 
-    /* SI EL USUARIO PREFIERE MENOS MOVIMIENTO, TODO APARECE SIN ANIMAR */
     @media (prefers-reduced-motion: reduce) {
       .js-animaciones [data-animar] { opacity: 1; transform: none; }
       * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
 
     /* ================================================================
-       DISEÑO RESPONSIVE: LOS RECORTES DIAGONALES SE SUAVIZAN O
-       DESACTIVAN EN PANTALLAS PEQUEÑAS PARA NO ROMPER LA MAQUETACIÓN.
-       ================================================================ */
-    @media (max-width: 900px) {
-      .barra-navegacion { min-height: auto; padding: 1.3rem 0; flex-wrap: wrap; }
-      .enlaces-navegacion { order: 3; width: 100%; margin-left: 0; justify-content: space-between; gap: 0.6rem; }
-      .encabezado .boton { margin-left: auto; }
-      .hero { min-height: 520px; padding-top: 190px; }
-
-      .rejilla-rama,
-      .rama-imagen-izquierda .rejilla-rama { grid-template-columns: 1fr; }
-      .rama-imagen-izquierda .panel-diagonal { order: 0; } /* EN MÓVIL LA IMAGEN SIEMPRE VA DEBAJO DEL TEXTO */
-
-      /* 4. TABLET: DIAGONAL SUAVIZADA + MARCOS MANTIENEN PROPORCIÓN */
-      .rama-imagen-derecha .panel-diagonal,
-      .rama-imagen-izquierda .panel-diagonal {
-        clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%);
-        aspect-ratio: 16 / 10; /* PROPORCIÓN UNIFORME EN TABLET */
-        min-height: 0;
-      }
-      .panel-diagonal img { min-height: 0; height: 100%; }
-      .acento-diagonal { display: none; } /* SE OCULTA EL ACENTO DE FONDO PARA EVITAR DESBORDES */
-
-      .foto-galeria img { 
-        height: 340px; 
-        object-fit: cover;
-        object-position: center;
-      } /* GALERÍA EN TABLET: PROPORCIÓN CONSERVADA */
-    }
-
-    /* ================================================================
-       MENÚ RESPONSIVE EN MÓVIL (MENOR A 768px):
-       - EL ENCABEZADO PASA A position: sticky CON UNA ALTURA CLARA
-         PARA NO APLASTAR NI ENCIMARSE SOBRE EL CONTENIDO.
-       - EL MENÚ HORIZONTAL SE OCULTA Y SE SUSTITUYE POR EL BOTÓN ☰,
-         QUE DESPLIEGA UN PANEL VERTICAL DEBAJO DEL ENCABEZADO.
-       ================================================================ */
-    @media (max-width: 768px) {
-      .encabezado {
-        position: sticky;
-        top: 0;
-        background: rgba(8, 8, 8, 0.92);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-      }
-
-      .encabezado.fijo { background: rgba(8, 8, 8, 0.96); }
-
-      .barra-navegacion {
-        flex-wrap: nowrap;
-        gap: 0.75rem;
-        min-height: 72px;
-        padding: 0.6rem 0;
-      }
-
-      .logo { font-size: 1rem; letter-spacing: 0.18em; }
-      .logo-imagen { height: 36px; }
-
-      /* MENÚ HORIZONTAL OCULTO: SE CONVIERTE EN PANEL DESPLEGABLE */
-      .enlaces-navegacion {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        margin-left: 0;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.2rem;
-        padding: 1rem 1.5rem 1.4rem;
-        background: #0c0c0c;
-        border-bottom: 1px solid var(--borde-suave);
-        box-shadow: var(--sombra-suave);
-      }
-
-      .encabezado.menu-abierto .enlaces-navegacion { display: flex; }
-
-      .enlaces-navegacion a {
-        font-size: 0.9rem;
-        letter-spacing: 0.14em;
-        padding: 0.75rem 0.25rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      }
-
-      .enlaces-navegacion a:last-child { border-bottom: 0; }
-
-      .boton-menu { display: inline-flex; }
-
-      /* ESPACIO DEL HERO PARA QUE EL TEXTO NUNCA CHOQUE CON EL MENÚ */
-      .hero { min-height: 480px; padding-top: 3.5rem; }
-    }
-
-    @media (max-width: 560px) {
-      :root { --espaciado-seccion: 4.5rem; }
-      .contenedor { width: min(100% - 2rem, var(--ancho-contenido)); }
-      .logo { font-size: 1rem; }
-      .encabezado .boton { min-height: 40px; padding: 0.55rem 0.8rem; font-size: 0.65rem; }
-      .hero { min-height: 440px; padding-top: 3rem; }
-      /* TÍTULO MÁS COMPACTO EN MÓVIL PARA QUE NO INVAJA OTRAS SECCIONES */
-      .titulo-hero { font-size: clamp(2.2rem, 10vw, 3.2rem); }
-
-      /* 4. MÓVIL: RECTÁNGULO SIN CORTE, PROPORCIÓN CONSERVADA, SIN DESBORDE */
-      .rama-imagen-derecha .panel-diagonal,
-      .rama-imagen-izquierda .panel-diagonal {
-        clip-path: none;
-        aspect-ratio: 16 / 11; /* UNIFORME EN MÓVIL */
-        min-height: 0;
-        border-radius: var(--radio-suave); /* RECUPERA RADIO ELEGANTE */
-      }
-      .panel-diagonal img { 
-        min-height: 0; 
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-      }
-
-      .rejilla-galeria { grid-template-columns: 1fr; }
-      .foto-galeria img { height: 300px; } /* GALERÍA EN MÓVIL: UNA SOLA COLUMNA, FOTO GRANDE Y CLARA */
-      .contenido-pie { flex-direction: column; }
-    }
-  
-    /* ================================================================
-       BOTÓN FLOTANTE "IR ARRIBA" (BACK TO TOP).
-       APARECE SUAVEMENTE AL DESPLAZARSE 300px HACIA ABAJO.
+       BOTONES FLOTANTES
        ================================================================ */
     .boton-arriba {
       position: fixed;
       z-index: 99;
-      bottom: 2rem;
-      right: 2rem;
-      width: 48px;
-      height: 48px;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      width: 46px;
+      height: 46px;
       display: flex;
       align-items: center;
       justify-content: center;
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 50%;
-      background: rgba(10, 10, 10, 0.85);
-      backdrop-filter: blur(8px);
+      background: rgba(12, 12, 12, 0.94);
       color: var(--color-acento);
       cursor: pointer;
       opacity: 0;
       visibility: hidden;
       transform: translateY(12px);
-      transition: opacity var(--transicion), transform var(--transicion), visibility var(--transicion), background var(--transicion), border-color var(--transicion);
+      transition: opacity var(--transicion), transform var(--transicion), visibility var(--transicion), background var(--transicion);
     }
 
     .boton-arriba.visible {
@@ -748,54 +541,29 @@
 
     .boton-arriba:hover,
     .boton-arriba:focus-visible {
-      background: radial-gradient(ellipse at center, #e50914 30%, #8b0007 80%) !important;
-      border-radius: 50px;
-      border: none !important;
-      border-color: var(--color-rojo);
+      background: radial-gradient(ellipse at center, #e50914 30%, #8b0007 80%);
+      border-color: transparent;
       transform: translateY(-3px);
     }
 
     .boton-arriba:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 3px; }
+    .boton-arriba svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
 
-    .boton-arriba svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-    }
-
-    @media (max-width: 560px) {
-      .boton-arriba {
-        bottom: 1.25rem;
-        right: 1.25rem;
-        width: 42px;
-        height: 42px;
-      }
-      .boton-arriba svg { width: 18px; height: 18px; }
-    }
-
-    /* ================================================================
-       BOTÓN FLOTANTE DE WHATSAPP: CONTACTO DIRECTO CON MENSAJE PREDETERMINADO.
-       ================================================================ */
     .boton-whatsapp {
       position: fixed;
       z-index: 99;
-      bottom: 6.5rem;
-      right: 2rem;
+      bottom: 5.5rem;
+      right: 1.75rem;
       width: 52px;
       height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 0;
       border-radius: 50%;
       background: #25D366;
       color: #ffffff;
-      cursor: pointer;
       box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
       transition: transform var(--transicion), box-shadow var(--transicion), background var(--transicion);
-      animation: pulso-whatsapp 2.4s ease-in-out infinite;
     }
 
     .boton-whatsapp:hover,
@@ -803,45 +571,155 @@
       transform: translateY(-4px) scale(1.06);
       background: #1ebe5d;
       box-shadow: 0 10px 28px rgba(37, 211, 102, 0.6);
-      animation-play-state: paused;
     }
 
     .boton-whatsapp:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 3px; }
+    .boton-whatsapp svg { width: 26px; height: 26px; fill: #ffffff; }
 
-    .boton-whatsapp svg {
-      width: 26px;
-      height: 26px;
-      fill: #ffffff;
+    /* ================================================================
+       RESPONSIVE: TABLET Y MÓVIL
+       ================================================================ */
+    @media (max-width: 900px) {
+      .barra-navegacion {
+        min-height: auto;
+        padding: 1.1rem 0;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+      }
+      .enlaces-navegacion {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        justify-content: space-between;
+        gap: 0.6rem;
+      }
+      .encabezado .boton { margin-left: auto; }
+      .hero { min-height: 520px; padding-top: 185px; }
+
+      .rejilla-rama,
+      .rama-imagen-izquierda .rejilla-rama { grid-template-columns: 1fr; }
+      .rama-imagen-izquierda .panel-diagonal { order: 0; }
+
+      .rama-imagen-derecha .panel-diagonal,
+      .rama-imagen-izquierda .panel-diagonal {
+        clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%);
+        aspect-ratio: 16 / 10;
+      }
+
+      .foto-galeria img { height: 280px; }
     }
 
-    @keyframes pulso-whatsapp {
-      0%, 100% { box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4); }
-      50% { box-shadow: 0 6px 28px rgba(37, 211, 102, 0.7), 0 0 0 8px rgba(37, 211, 102, 0.12); }
+    @media (max-width: 768px) {
+      .encabezado {
+        position: sticky;
+        top: 0;
+        background: rgba(10, 10, 10, 0.96);
+      }
+
+      .encabezado.fijo { background: rgba(10, 10, 10, 0.98); }
+
+      .barra-navegacion {
+        flex-wrap: nowrap;
+        gap: 0.6rem;
+        min-height: 68px;
+        padding: 0.55rem 0;
+      }
+
+      .logo { font-size: 0.95rem; letter-spacing: 0.14em; gap: 0.5rem; }
+      .logo-imagen { height: 34px; }
+
+      .enlaces-navegacion {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin-left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.2rem;
+        padding: 0.9rem 1.5rem 1.3rem;
+        background: #0c0c0c;
+        border-bottom: 1px solid var(--borde-suave);
+        box-shadow: var(--sombra-suave);
+      }
+
+      .encabezado.menu-abierto .enlaces-navegacion { display: flex; }
+
+      .enlaces-navegacion a {
+        font-size: 0.88rem;
+        letter-spacing: 0.14em;
+        padding: 0.75rem 0.25rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .enlaces-navegacion a:last-child { border-bottom: 0; }
+
+      .boton-menu { display: inline-flex; }
+
+      .hero { min-height: 440px; padding-top: 3rem; }
     }
 
     @media (max-width: 560px) {
+      :root { --espaciado-seccion: 4.25rem; }
+      .contenedor { width: min(100% - 2rem, var(--ancho-contenido)); }
+
+      .encabezado .boton {
+        min-height: 38px;
+        padding: 0.5rem 0.85rem;
+        font-size: 0.64rem;
+        letter-spacing: 0.07em;
+      }
+
+      .hero { min-height: 400px; padding: 2.5rem 0 3rem; }
+      .subtitulo-hero { letter-spacing: 0.24em; margin-bottom: 0.75rem; }
+      .titulo-hero { font-size: clamp(2.05rem, 9.5vw, 3rem); }
+
+      .rama-imagen-derecha .panel-diagonal,
+      .rama-imagen-izquierda .panel-diagonal {
+        clip-path: none;
+        aspect-ratio: 16 / 10;
+        border: 1px solid var(--borde-suave);
+        border-radius: var(--radio-suave);
+        box-shadow: var(--sombra-carta);
+      }
+
+      .rejilla-galeria { grid-template-columns: 1fr; gap: 1.25rem; }
+      .foto-galeria img { height: clamp(210px, 56vw, 270px); }
+
+      .contenido-pie { flex-direction: column; }
+
+      .boton-arriba {
+        bottom: 1.15rem;
+        right: 1.15rem;
+        width: 42px;
+        height: 42px;
+      }
+      .boton-arriba svg { width: 18px; height: 18px; }
+
       .boton-whatsapp {
-        bottom: 5.5rem;
-        right: 1.25rem;
+        bottom: 4.5rem;
+        right: 1.15rem;
         width: 46px;
         height: 46px;
       }
       .boton-whatsapp svg { width: 22px; height: 22px; }
     }
-</style>
+
+    @media (max-width: 390px) {
+      .logo { font-size: 0.82rem; letter-spacing: 0.1em; gap: 0.4rem; }
+      .logo-imagen { height: 28px; }
+      .encabezado .boton { padding: 0.45rem 0.65rem; font-size: 0.6rem; }
+      .boton-menu { width: 40px; height: 40px; }
+    }
+  </style>
 </head>
 
 <body>
-  <!-- ================================================================
-       INICIO DEL MENÚ DE NAVEGACIÓN.
-       MISMO MENÚ QUE EL RESTO DEL SITIO. EDITA LOS href PARA CONECTAR
-       EL RESTO DE SUBPÁGINAS.
-       ================================================================ -->
   <header class="encabezado">
     <nav class="barra-navegacion contenedor" aria-label="Navegación principal">
-      <!-- LOGOTIPO: REEMPLAZA logo.png POR TU ARCHIVO SI LO ACTUALIZAS -->
       <a class="logo" href="index.html" aria-label="Ir al inicio de Polarimex">
-        <img loading="lazy"  class="logo-imagen" src="Logo.png" alt="Polarimex">
+        <img class="logo-imagen" src="Logo.webp" alt="Polarimex">
         <span>POLARIMEX</span>
       </a>
       <div class="enlaces-navegacion" id="enlaces-navegacion">
@@ -853,7 +731,6 @@
         <a href="seguridad.html">SEGURIDAD</a>
       </div>
       <a class="boton" href="index.html#contacto">Contáctanos</a>
-      <!-- BOTÓN MENÚ HAMBURGUESA: SOLO VISIBLE EN PANTALLAS PEQUEÑAS -->
       <button class="boton-menu" id="boton-menu" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="enlaces-navegacion">
         <span class="linea-menu"></span>
         <span class="linea-menu"></span>
@@ -863,88 +740,64 @@
   </header>
 
   <main>
-    <!-- ================================================================
-         INICIO DE LA SECCIÓN HERO DE DECORATIVA.
-         REEMPLAZA LA URL DEL src POR UNA FOTO DE ANCHO COMPLETO REAL.
-         ================================================================ -->
     <section class="hero" id="inicio-decorativa" aria-labelledby="titulo-hero-decorativa">
-      <!-- CAMBIAR IMAGEN PRINCIPAL DE ANCHO COMPLETO AQUÍ (reemplazar src) -->
-      <img class="imagen-hero" src="Para enviar pag web/DECO/Decor hero.jpg" alt="Marcador temporal de imagen principal de la sección de películas decorativas">
+      <img class="imagen-hero" src="Para enviar pag web/DECO/Decor hero.jpg" alt="Instalación de películas decorativas en espacios interiores y fachadas">
       <div class="contenedor contenido-hero">
         <p class="subtitulo-hero" data-animar>POLARIMEX · DECORATIVA</p>
-        <!-- EDITAR TÍTULO PRINCIPAL DE LA SECCIÓN DECORATIVA AQUÍ -->
         <h1 class="titulo-hero" id="titulo-hero-decorativa" data-animar style="--retraso: 150ms">Películas Decorativas y Diseños Especiales</h1>
       </div>
     </section>
 
-    <!-- ================================================================
-         RAMA 1: REFLECTIVAS — IMAGEN EN ÁNGULO A LA DERECHA.
-         ================================================================ -->
     <section class="rama rama-imagen-derecha" id="reflectivas" aria-labelledby="titulo-reflectivas">
       <div class="contenedor rejilla-rama">
         <div>
           <p class="etiqueta" data-animar>REFLECTIVAS</p>
-          <!-- EDITAR TÍTULO Y DESCRIPCIÓN DE REFLECTIVAS AQUÍ -->
           <h2 class="titulo-rama" id="titulo-reflectivas" data-animar style="--retraso: 100ms">Reflectivas</h2>
           <p class="texto-rama" data-animar style="--retraso: 200ms">Películas espejadas que aportan privacidad total durante el día, reducen el brillo solar y le dan a tu fachada o vehículo un acabado moderno y distintivo.</p>
           <a class="boton" data-animar style="--retraso: 300ms" href="index.html#contacto">Cotizar este estilo</a>
 
-          <!-- GALERÍA DE 3 FOTOS DE REFLECTIVAS -->
           <div class="galeria-rama" data-animar style="--retraso: 200ms">
             <p class="etiqueta-galeria">Galería · Reflectivas</p>
             <div class="rejilla-galeria">
-              <!-- CAMBIAR FOTO 1 DE REFLECTIVAS AQUÍ -->
               <figure class="foto-galeria">
-                <img loading="lazy"  src="Para enviar pag web/DECO/Deco reflectivas/Plata.png" alt="Marcador de imagen 1 de película reflectiva instalada, tamaño recomendado 500x600 píxeles">
+                <img loading="lazy" decoding="async" src="Para enviar pag web/DECO/Deco reflectivas/Plata.webp" alt="Fachada comercial con acabado espejo">
                 <figcaption>Fachada comercial con acabado espejo</figcaption>
               </figure>
-              <!-- CAMBIAR FOTO 2 DE REFLECTIVAS AQUÍ -->
               <figure class="foto-galeria">
-                <img loading="lazy"  src="Para enviar pag web/DECO/Deco reflectivas/REflec2.png" alt="Marcador de imagen 2 de película reflectiva instalada, tamaño recomendado 500x600 píxeles">
+                <img loading="lazy" decoding="async" src="Para enviar pag web/DECO/Deco reflectivas/REflec2.webp" alt="Detalle de reflejo y control solar">
                 <figcaption>Detalle de reflejo y control solar</figcaption>
               </figure>
             </div>
           </div>
         </div>
 
-        <!-- PANEL DE IMAGEN CON RECORTE DIAGONAL: CAMBIAR IMAGEN DESTACADA DE REFLECTIVAS AQUÍ -->
         <div class="panel-diagonal" data-animar style="--retraso: 150ms">
-          <div class="acento-diagonal" aria-hidden="true"></div>
-          <img loading="lazy"  src="Para enviar pag web/DECO/Deco reflectivas/edificioo.png" alt="Marcador de imagen destacada de películas reflectivas">
+          <img loading="lazy" decoding="async" src="Para enviar pag web/DECO/Deco reflectivas/edificioo.webp" alt="Instalación destacada de películas reflectivas en edificio">
         </div>
       </div>
     </section>
 
-    <!-- ================================================================
-         RAMA 2: DECORATIVAS — IMAGEN EN ÁNGULO A LA IZQUIERDA.
-         ================================================================ -->
     <section class="rama rama-imagen-izquierda" id="decorativas" aria-labelledby="titulo-decorativas">
       <div class="contenedor rejilla-rama">
-        <!-- PANEL DE IMAGEN CON RECORTE DIAGONAL: CAMBIAR IMAGEN DESTACADA DE DECORATIVAS AQUÍ -->
         <div class="panel-diagonal" data-animar style="--retraso: 150ms">
-          <div class="acento-diagonal" aria-hidden="true"></div>
-          <img loading="lazy"  src="Para enviar pag web/DECO/Deco decorativas/decorado1.png" alt="Marcador de imagen destacada de películas decorativas">
+          <img loading="lazy" decoding="async" src="Para enviar pag web/DECO/Deco decorativas/decorado1.webp" alt="Instalación destacada de películas decorativas">
         </div>
 
         <div>
           <p class="etiqueta" data-animar>DECORATIVAS</p>
-          <!-- EDITAR TÍTULO Y DESCRIPCIÓN DE DECORATIVAS AQUÍ -->
           <h2 class="titulo-rama" id="titulo-decorativas" data-animar style="--retraso: 100ms">Decorativas</h2>
           <p class="texto-rama" data-animar style="--retraso: 200ms">Texturas, patrones esmerilados y acabados translúcidos que transforman cualquier superficie de cristal en un elemento de diseño para oficinas, hogares y locales comerciales.</p>
           <a class="boton" data-animar style="--retraso: 300ms" href="index.html#contacto">Cotizar este estilo</a>
 
-          <!-- GALERÍA DE 3 FOTOS DE DECORATIVAS -->
           <div class="galeria-rama" data-animar style="--retraso: 200ms">
             <p class="etiqueta-galeria">Galería · Decorativas</p>
             <div class="rejilla-galeria">
-              <!-- CAMBIAR FOTO 1 DE DECORATIVAS AQUÍ -->
               <figure class="foto-galeria">
-                <img loading="lazy"  src="Para enviar pag web/DECO/Deco decorativas/Mate dec.png" alt="Marcador de imagen 1 de película decorativa instalada, tamaño recomendado 500x600 píxeles">
+                <img loading="lazy" decoding="async" src="Para enviar pag web/DECO/Deco decorativas/Mate dec.webp" alt="Acabado esmerilado en oficina">
                 <figcaption>Acabado esmerilado en oficina</figcaption>
               </figure>
-              <!-- CAMBIAR FOTO 2 DE DECORATIVAS AQUÍ -->
               <figure class="foto-galeria">
-                <img loading="lazy"  src="Para enviar pag web/DECO/Deco decorativas/Mosaicos dec.png" alt="Marcador de imagen 2 de película decorativa instalada, tamaño recomendado 500x600 píxeles">
+                <img loading="lazy" decoding="async" src="Para enviar pag web/DECO/Deco decorativas/Mosaicos dec.webp" alt="Patrón geométrico en separador de sala">
                 <figcaption>Patrón geométrico en separador de sala</figcaption>
               </figure>
             </div>
@@ -953,51 +806,36 @@
       </div>
     </section>
 
-    <!-- ================================================================
-         RAMA 3: GRÁFICOS — IMAGEN EN ÁNGULO A LA DERECHA.
-         ================================================================ -->
     <section class="rama rama-imagen-derecha" id="graficos" aria-labelledby="titulo-graficos">
       <div class="contenedor rejilla-rama">
         <div>
           <p class="etiqueta" data-animar>GRÁFICOS</p>
-          <!-- EDITAR TÍTULO Y DESCRIPCIÓN DE GRÁFICOS AQUÍ -->
           <h2 class="titulo-rama" id="titulo-graficos" data-animar style="--retraso: 100ms">Gráficos</h2>
           <p class="texto-rama" data-animar style="--retraso: 200ms">Impresión de logotipos, vinilos de corte y gráficos personalizados sobre película, ideales para branding corporativo, rotulación de vehículos y señalización de espacios.</p>
           <a class="boton" data-animar style="--retraso: 300ms" href="index.html#contacto">Cotizar este estilo</a>
 
-          <!-- GALERÍA DE 3 FOTOS DE GRÁFICOS -->
           <div class="galeria-rama" data-animar style="--retraso: 200ms">
             <p class="etiqueta-galeria">Galería · Gráficos</p>
             <div class="rejilla-galeria">
-              <!-- CAMBIAR FOTO 1 DE GRÁFICOS AQUÍ -->
               <figure class="foto-galeria">
-                <img loading="lazy"  src="Para enviar pag web/DECO/Deco graficos/Grafic1.png" alt="Marcador de imagen 1 de vinilo gráfico instalado, tamaño recomendado 500x600 píxeles">
+                <img loading="lazy" decoding="async" src="Para enviar pag web/DECO/Deco graficos/Grafic1.webp" alt="Rotulación de vehículo corporativo">
                 <figcaption>Rotulación de vehículo corporativo</figcaption>
               </figure>
-              <!-- CAMBIAR FOTO 2 DE GRÁFICOS AQUÍ -->
               <figure class="foto-galeria">
-                <img loading="lazy"  src="Para enviar pag web/DECO/Deco graficos/grafic2.png" alt="Marcador de imagen 2 de vinilo gráfico instalado, tamaño recomendado 500x600 píxeles">
+                <img loading="lazy" decoding="async" src="Para enviar pag web/DECO/Deco graficos/grafic2.webp" alt="Logotipo aplicado en cristal de recepción">
                 <figcaption>Logotipo aplicado en cristal de recepción</figcaption>
               </figure>
             </div>
           </div>
         </div>
 
-        <!-- PANEL DE IMAGEN CON RECORTE DIAGONAL: CAMBIAR IMAGEN DESTACADA DE GRÁFICOS AQUÍ -->
         <div class="panel-diagonal" data-animar style="--retraso: 150ms">
-          <div class="acento-diagonal" aria-hidden="true"></div>
-          <img loading="lazy"  src="Para enviar pag web/DECO/Deco graficos/Grafic3.png" alt="Marcador de imagen destacada de gráficos y vinilos">
+          <img loading="lazy" decoding="async" src="Para enviar pag web/DECO/Deco graficos/Grafic3.webp" alt="Diseño gráfico y vinilo personalizado sobre cristal">
         </div>
       </div>
-    </section><button class="boton-arriba" id="boton-arriba" aria-label="Volver arriba al inicio de la página">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-  </button>
-</main>
+    </section>
+  </main>
 
-  <!-- ================================================================
-       INICIO DEL PIE DE PÁGINA.
-       REEMPLAZA ESTOS MARCADORES POR LOS DATOS REALES DE POLARIMEX.
-       ================================================================ -->
   <footer class="pie-pagina">
     <div class="contenedor contenido-pie">
       <span>© 2026 POLARIMEX. Todos los derechos reservados.</span>
@@ -1005,20 +843,23 @@
     </div>
   </footer>
 
-  <!-- ================================================================
-       EFECTOS GLOBALES PREMIUM:
-       - ENCABEZADO: SE VUELVE SÓLIDO CON DESENFOQUE AL HACER SCROLL.
-       - ENTRADAS SUAVES: LOS ELEMENTOS CON data-animar APARECEN AL VERSE.
-       ================================================================ -->
+  <a class="boton-whatsapp" href="https://wa.me/529611460138?text=Hola,%20me%20gustaría%20solicitar%20una%20cotización%20para%20un%20servicio%20de%20polarizado." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
+  <button class="boton-arriba" id="boton-arriba" aria-label="Volver arriba al inicio de la página">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
   <script>
     (function () {
-      // ENCABEZADO: ACTIVA/DESACTIVA LA CLASE .fijo AL HACER SCROLL
       const encabezado = document.querySelector('.encabezado');
-      const actualizarEncabezado = () => encabezado.classList.toggle('fijo', window.scrollY > 60);
-      window.addEventListener('scroll', actualizarEncabezado, { passive: true });
-      actualizarEncabezado();
+      if (encabezado) {
+        const actualizarEncabezado = () => encabezado.classList.toggle('fijo', window.scrollY > 60);
+        window.addEventListener('scroll', actualizarEncabezado, { passive: true });
+        actualizarEncabezado();
+      }
 
-      // ANIMACIONES DE ENTRADA: [data-animar] aparece al entrar en pantalla
       document.body.classList.add('js-animaciones');
       const elementosAnimables = document.querySelectorAll('[data-animar]');
       if ('IntersectionObserver' in window) {
@@ -1035,16 +876,14 @@
         document.body.classList.remove('js-animaciones');
       }
 
-      // MENÚ HAMBURGUESA: ABRE/CIERRA EL PANEL DE NAVEGACIÓN EN MÓVIL
       const botonMenu = document.getElementById('boton-menu');
-      if (botonMenu) {
+      if (botonMenu && encabezado) {
         botonMenu.addEventListener('click', () => {
           const abierto = encabezado.classList.toggle('menu-abierto');
           botonMenu.classList.toggle('activo', abierto);
           botonMenu.setAttribute('aria-expanded', abierto ? 'true' : 'false');
         });
 
-        // CIERRA EL MENÚ AL TOCAR CUALQUIER ENLACE DEL PANEL
         encabezado.querySelectorAll('.enlaces-navegacion a, .boton').forEach((enlace) => {
           enlace.addEventListener('click', () => {
             encabezado.classList.remove('menu-abierto');
@@ -1054,11 +893,9 @@
         });
       }
 
-      // BOTÓN FLOTANTE "IR ARRIBA": MUESTRA/OCULTA SEGÚN SCROLL Y DESPLAZA SUAVE
-      (function () {
-        var botonArriba = document.getElementById('boton-arriba');
-        if (!botonArriba) return;
-        var alternarBoton = function () {
+      const botonArriba = document.getElementById('boton-arriba');
+      if (botonArriba) {
+        const alternarBoton = function () {
           botonArriba.classList.toggle('visible', window.scrollY > 300);
         };
         window.addEventListener('scroll', alternarBoton, { passive: true });
@@ -1066,31 +903,8 @@
         botonArriba.addEventListener('click', function () {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-      })();
+      }
     })();
   </script>
-
-  <!-- ================================================================
-       BOTONES FLOTANTES: WHATSAPP + IR ARRIBA.
-       UBICACIÓN: FUERA DE <main>, DIRECTAMENTE EN <body>.
-       ================================================================ -->
-
-  <!-- BOTÓN WHATSAPP: EDITAR NÚMERO Y MENSAJE AQUÍ -->
-  <a class="boton-whatsapp" href="https://wa.me/529611460138?text=Hola,%20me%20gustaría%20solicitar%20una%20cotización%20para%20un%20servicio%20de%20polarizado." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" style="display:flex;visibility:visible;opacity:1;">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-  </a>
-
-  <!-- BOTÓN IR ARRIBA -->
-  <button class="boton-arriba" id="boton-arriba" aria-label="Volver arriba al inicio de la página">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
-  </button>
 </body>
 </html>
-
-
-
-
-
-
-
-
