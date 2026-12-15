@@ -1242,37 +1242,106 @@
     })();
   </script>
 
-  <script>
-    (function () {
-      const formulario = document.getElementById('form-cotizacion');
-      if (!formulario) return;
+<script>
+  (function () {
+    const formulario = document.getElementById('form-cotizacion');
+    if (!formulario) return;
 
-      formulario.addEventListener('submit', function (e) {
-        e.preventDefault();
+    const inicioCarga = Date.now();
+    let enviando = false;
 
-        const honeypot = formulario.querySelector('input[name="honeypot"]');
-        if (honeypot && honeypot.value !== "") {
-          window.location.href = 'gracias.html';
-          return;
+    // Evita que un texto empiece con =, +, - o @ y se ejecute como fórmula en Sheets
+    const limpiarTexto = (valor, maxLen) => {
+      let limpio = String(valor || '').trim().slice(0, maxLen);
+      if (/^[=+\-@]/.test(limpio)) {
+        limpio = "'" + limpio;
+      }
+      return limpio;
+    };
+
+    formulario.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (enviando) return;
+
+      // 1. Filtro Honeypot
+      const honeypot = formulario.querySelector('input[name="honeypot"]');
+      if (honeypot && honeypot.value.trim() !== '') {
+        window.location.href = 'gracias.html';
+        return;
+      }
+
+      // 2. Filtro de velocidad (un humano tarda más de 2 segundos en llenar el formulario)
+      if (Date.now() - inicioCarga < 2000) {
+        window.location.href = 'gracias.html';
+        return;
+      }
+
+      // 3. Antispam por sesión (evita reenvíos seguidos en menos de 60 segundos)
+      const ultimoEnvio = Number(sessionStorage.getItem('polarimex_ultimo_envio') || 0);
+      if (Date.now() - ultimoEnvio < 60000) {
+        alert('Ya recibimos tu solicitud hace un momento. En breve nos comunicamos contigo.');
+        return;
+      }
+
+      // 4. Lectura, limpieza y validación real de campos
+      const formData = new FormData(formulario);
+      const nombres   = limpiarTexto(formData.get('nombres'), 80);
+      const apellidos = limpiarTexto(formData.get('apellidos'), 80);
+      const telefono  = limpiarTexto(formData.get('telefono'), 25);
+      const servicio  = limpiarTexto(formData.get('servicio'), 60);
+      const notas     = limpiarTexto(formData.get('notas'), 600);
+
+      if (!nombres || !apellidos || !servicio) {
+        alert('Por favor completa todos los campos obligatorios.');
+        return;
+      }
+
+      const soloDigitos = telefono.replace(/\D/g, '');
+      if (soloDigitos.length < 10) {
+        alert('Por favor ingresa un número de teléfono válido a 10 dígitos.');
+        return;
+      }
+
+      // 5. Bloquear botón para evitar envíos duplicados
+      enviando = true;
+      const botonEnviar = formulario.querySelector('button[type="submit"], input[type="submit"]');
+      const textoOriginal = botonEnviar ? botonEnviar.textContent : '';
+      if (botonEnviar) {
+        botonEnviar.disabled = true;
+        botonEnviar.textContent = 'Enviando...';
+      }
+
+      // 6. Armar payload limpio
+      const datosLimpios = new URLSearchParams();
+      datosLimpios.append('honeypot', '');
+      datosLimpios.append('nombres', nombres);
+      datosLimpios.append('apellidos', apellidos);
+      datosLimpios.append('telefono', telefono);
+      datosLimpios.append('servicio', servicio);
+      datosLimpios.append('notas', notas);
+
+      const url = 'https://script.google.com/macros/s/AKfycbwQSaTEZi4NMZfZ9qq9TRYttaTTWMR8DXRr9OWCMZ-joGA22vdMEhCGrRT4UdNSS9ah/exec';
+
+      fetch(url, {
+        method: 'POST',
+        body: datosLimpios,
+        mode: 'no-cors'
+      })
+      .then(function () {
+        sessionStorage.setItem('polarimex_ultimo_envio', String(Date.now()));
+        window.location.href = 'gracias.html';
+      })
+      .catch(function (error) {
+        console.error('Error al enviar:', error);
+        alert('Hubo un error de conexión al enviar. Intenta de nuevo.');
+        enviando = false;
+        if (botonEnviar) {
+          botonEnviar.disabled = false;
+          botonEnviar.textContent = textoOriginal;
         }
-
-        const url = 'https://script.google.com/macros/s/AKfycbwQSaTEZi4NMZfZ9qq9TRYttaTTWMR8DXRr9OWCMZ-joGA22vdMEhCGrRT4UdNSS9ah/exec';
-        const datos = new FormData(formulario);
-
-        fetch(url, {
-          method: 'POST',
-          body: datos,
-          mode: 'no-cors'
-        })
-        .then(function () {
-          window.location.href = 'gracias.html';
-        })
-        .catch(function (error) {
-          console.error('Error al enviar:', error);
-          alert('Hubo un error al enviar. Intenta de nuevo.');
-        });
       });
-    })();
-  </script>
+    });
+  })();
+</script>
 </body>
 </html>
