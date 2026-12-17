@@ -337,45 +337,6 @@
     }
 
     /* ================================================================
-       PELÍCULAS DE SEGURIDAD AUTOMOTRIZ
-       ================================================================ */
-    .seguridad-automotriz { padding: var(--espaciado-seccion) 0; }
-
-    .rejilla-seguridad {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: clamp(2rem, 7vw, 8rem);
-      align-items: center;
-    }
-
-    .texto-seguridad {
-      max-width: 580px;
-      margin-top: 1.5rem;
-      color: var(--color-texto-mutado);
-      font-size: clamp(1rem, 1.8vw, 1.3rem);
-    }
-
-    .texto-seguridad p { margin: 0 0 1.4rem; }
-    .texto-seguridad p:last-child { margin-bottom: 0; }
-
-    .marco-imagen-seguridad {
-      border: 1px solid var(--borde-suave);
-      border-radius: var(--radio-pequeno);
-      overflow: hidden;
-      box-shadow: var(--sombra-suave);
-    }
-
-    .imagen-seguridad {
-      width: 100%;
-      height: 100%;
-      min-height: 300px;
-      object-fit: cover;
-      transition: transform 550ms ease;
-    }
-
-    .marco-imagen-seguridad:hover .imagen-seguridad { transform: scale(1.03); }
-
-    /* ================================================================
        GAMAS DE CALIDAD
        ================================================================ */
     .gamas-calidad {
@@ -607,11 +568,6 @@
        RESPONSIVE: TABLET Y MÓVIL
        ================================================================ */
     @media (max-width: 900px) {
-      .rejilla-seguridad {
-        grid-template-columns: 1fr;
-        gap: 2.25rem;
-      }
-
       .rejilla-gamas {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -710,8 +666,6 @@
       .subtitulo-hero { letter-spacing: 0.26em; margin-bottom: 0.75rem; }
       .titulo-hero { font-size: clamp(2.1rem, 10vw, 3.1rem); }
 
-      .imagen-seguridad { min-height: 220px; }
-
       .rejilla-gamas { grid-template-columns: 1fr; }
       .tarjeta-gama {
         padding: 1.75rem 1.25rem;
@@ -778,22 +732,6 @@
       <div class="contenedor contenido-hero">
         <p class="subtitulo-hero" data-animar>POLARIMEX</p>
         <h1 class="titulo-hero" id="titulo-hero-automotriz" data-animar style="--retraso: 150ms">Servicio Automotriz</h1>
-      </div>
-    </section>
-
-    <section class="seguridad-automotriz" id="seguridad-automotriz" aria-labelledby="titulo-seguridad-automotriz">
-      <div class="contenedor rejilla-seguridad">
-        <div data-animar>
-          <p class="etiqueta">PROTECCIÓN VEHICULAR</p>
-          <h2 class="titulo-seccion" id="titulo-seguridad-automotriz">Películas de Seguridad Automotriz</h2>
-          <div class="texto-seguridad">
-            <p>Nuestras películas de seguridad automotriz refuerzan el cristal de tu vehículo, reduciendo el riesgo de fragmentación ante impactos, intentos de robo o accidentes.</p>
-            <p>Además de proteger a los ocupantes, bloquean gran parte de la radiación solar y los rayos UV, cuidando tanto tu salud como los interiores del vehículo.</p>
-          </div>
-        </div>
-        <div class="marco-imagen-seguridad" data-animar style="--retraso: 200ms">
-          <img loading="lazy" decoding="async" class="imagen-seguridad" src="Para enviar pag web/Auto/Seguridad.webp" alt="Instalación de película de seguridad en un vehículo">
-        </div>
       </div>
     </section>
 
